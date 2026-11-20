@@ -1,109 +1,293 @@
-// scroll progress bar
+// ===== SCROLL PROGRESS BAR =====
 const bar = document.getElementById('progress');
-addEventListener('scroll', () => {
+window.addEventListener('scroll', () => {
   const h = document.documentElement;
-  bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + '%';
-});
+  const progress = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  if (bar) bar.style.width = progress + '%';
+}, { passive: true });
 
-// active nav link
+// ===== ACTIVE NAVIGATION HIGHLIGHT =====
 const links = document.querySelectorAll('.nav nav a');
-const watch = ['home', 'about', 'services', 'projects', 'experience', 'contact'];
-const io = new IntersectionObserver(entries => {
+const watchIds = ['home', 'about', 'services', 'projects', 'experience', 'contact'];
+const navObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
       links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
     }
   });
-}, { threshold: 0.4 });
-watch.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+}, { threshold: 0.35 });
 
-// falling leaves (only while the work section is on screen)
-const work = document.getElementById('services');
-let leavesOn = false;
-new IntersectionObserver(([e]) => { leavesOn = e.isIntersecting; }, { threshold: 0.1 }).observe(work);
-setInterval(() => {
-  if (!leavesOn) return;
-  const l = document.createElement('div');
-  l.className = 'leaf';
-  l.style.left = Math.random() * 100 + 'vw';
-  l.style.animationDuration = 5 + Math.random() * 5 + 's';
-  l.style.opacity = 0.5 + Math.random() * 0.5;
-  document.body.appendChild(l);
-  setTimeout(() => l.remove(), 10000);
-}, 600);
+watchIds.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) navObserver.observe(el);
+});
 
-// ===== ANIMATIONS =====
+// ===== BANARAS VIBE: FLOATING DIYA EMBERS =====
+// Subtle warm glowing embers drifting up like floating diyas on the holy Ganga
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!prefersReducedMotion) {
+  const createDiyaEmber = () => {
+    if (document.querySelectorAll('.diya-ember').length > 14) return;
+
+    const ember = document.createElement('div');
+    ember.className = 'diya-ember';
+    
+    const size = Math.random() * 5 + 3; // 3px to 8px
+    const startX = Math.random() * 100; // 0vw to 100vw
+    const driftX = (Math.random() - 0.5) * 80;
+    const duration = Math.random() * 6 + 7;
+
+    ember.style.width = `${size}px`;
+    ember.style.height = `${size}px`;
+    ember.style.left = `${startX}vw`;
+    ember.style.setProperty('--drift-x', `${driftX}px`);
+    ember.style.animationDuration = `${duration}s`;
+
+    document.body.appendChild(ember);
+
+    setTimeout(() => {
+      ember.remove();
+    }, duration * 1000);
+  };
+
+  setInterval(createDiyaEmber, 850);
+}
+
+// ===== CLICK SPARK BURST (CELEBRATORY DIYA SPARKLES) =====
+const triggerSparkBurst = (x, y) => {
+  if (prefersReducedMotion) return;
+  const sparkCount = 9;
+  for (let i = 0; i < sparkCount; i++) {
+    const spark = document.createElement('div');
+    spark.className = 'click-spark';
+    
+    const size = Math.random() * 5 + 3;
+    const angle = (Math.PI * 2 / sparkCount) * i + (Math.random() - 0.5) * 0.5;
+    const distance = Math.random() * 50 + 25;
+    const tx = Math.cos(angle) * distance;
+    const ty = Math.sin(angle) * distance;
+
+    spark.style.width = `${size}px`;
+    spark.style.height = `${size}px`;
+    spark.style.left = `${x}px`;
+    spark.style.top = `${y}px`;
+    spark.style.setProperty('--tx', `${tx}px`);
+    spark.style.setProperty('--ty', `${ty}px`);
+
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 750);
+  }
+};
+
+window.addEventListener('click', (e) => {
+  triggerSparkBurst(e.clientX, e.clientY);
+});
+
+// ===== SCROLL REVEAL (JS ENABLED) =====
 document.documentElement.classList.add('js');
 
-// scroll reveal with stagger for repeated items
-const reveal = new IntersectionObserver(entries => {
+const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      revealObserver.unobserve(e.target);
+    }
   });
-}, { threshold: 0.15 });
-document.querySelectorAll('.big, .glass, .about-photo, .statement h2, .statement p, .rows li, .proj, .item, .bigname, .links a').forEach((el, i) => {
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.big, .glass, .modern-frame, .statement h2, .statement p, .rows li, .proj, .item, .links a').forEach(el => {
   el.classList.add('rv');
   if (el.matches('.rows li, .item, .links a')) {
-    const sibs = [...el.parentNode.children];
-    el.style.animationDelay = sibs.indexOf(el) * 0.08 + 's';
+    const siblings = [...el.parentNode.children];
+    el.style.animationDelay = (siblings.indexOf(el) * 0.08) + 's';
   }
-  reveal.observe(el);
+  revealObserver.observe(el);
 });
 
-// hero text parallax on scroll
+// ===== BIG NAME LETTER ASSEMBLE ANIMATION ("Ek ek karke letters aaye aur collect ho") =====
+const bigName = document.getElementById('bigName');
+if (bigName) {
+  const nameObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        bigName.classList.add('assembled');
+        // Trigger celebratory sparks across name when letters finish gathering slowly
+        setTimeout(() => {
+          const rect = bigName.getBoundingClientRect();
+          triggerSparkBurst(rect.left + rect.width * 0.35, rect.top + rect.height * 0.5);
+          triggerSparkBurst(rect.left + rect.width * 0.65, rect.top + rect.height * 0.5);
+        }, 3600);
+        nameObserver.unobserve(bigName);
+      }
+    });
+  }, { threshold: 0.25 });
+  nameObserver.observe(bigName);
+}
+
+// ===== HERO PARALLAX & 3D INTERACTIVE PHOTO MOVEMENT =====
 const heroTitle = document.querySelector('.hero h1');
-addEventListener('scroll', () => {
-  if (scrollY < innerHeight) heroTitle.style.transform = `translateY(${scrollY * 0.25}px)`;
-});
+const heroStage = document.getElementById('heroStage');
+const heroPhoto = document.getElementById('heroPhoto');
+const heroHalo = document.getElementById('heroHalo');
+const badgeLeft = document.getElementById('badgeLeft');
+const badgeRight = document.getElementById('badgeRight');
 
-// mouse: cursor glow + floating cards/orbs drift
+window.addEventListener('scroll', () => {
+  if (heroTitle && window.scrollY < window.innerHeight) {
+    heroTitle.style.transform = `translateY(${window.scrollY * 0.22}px)`;
+  }
+}, { passive: true });
+
+// Mouse cursor glow + hero multi-plane parallax + floating orbs
 const glow = document.createElement('div');
 glow.className = 'glow';
 document.body.appendChild(glow);
+
 const drifters = document.querySelectorAll('.float-card, .orb');
-addEventListener('mousemove', e => {
+const aboutFrame = document.getElementById('aboutFrame');
+const aboutGlare = document.getElementById('aboutGlare');
+
+window.addEventListener('mousemove', (e) => {
   glow.style.left = e.clientX + 'px';
   glow.style.top = e.clientY + 'px';
-  const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+
+  const x = e.clientX / window.innerWidth - 0.5;
+  const y = e.clientY / window.innerHeight - 0.5;
+
+  // Hero photo interactive 3D tilt & halo tracking
+  if (heroPhoto && window.scrollY < window.innerHeight) {
+    const tiltX = -y * 14;
+    const tiltY = x * 16;
+    heroPhoto.style.transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
+    
+    if (heroHalo) {
+      heroHalo.style.transform = `translateX(calc(-50% + ${-x * 30}px)) translateY(${-y * 20}px) scale(1.04)`;
+    }
+    if (badgeLeft) {
+      badgeLeft.style.transform = `translate(${x * 18}px, ${y * 12}px)`;
+    }
+    if (badgeRight) {
+      badgeRight.style.transform = `translate(${x * -20}px, ${y * -14}px)`;
+    }
+  }
+
+  // Floating background cards drift
   drifters.forEach((el, i) => {
-    const d = (i % 3 + 1) * 14;
-    el.style.translate = `${-x * d}px ${-y * d}px`;
+    const depth = (i % 3 + 1) * 12;
+    el.style.transform = `translate(${-x * depth}px, ${-y * depth}px)`;
+  });
+
+  // Intro photo frame interactive 3D tilt & holographic glare tracking
+  if (aboutFrame) {
+    const rect = aboutFrame.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      const frameX = e.clientX - rect.left;
+      const frameY = e.clientY - rect.top;
+
+      if (aboutGlare) {
+        aboutGlare.style.setProperty('--mouse-x', `${(frameX / rect.width) * 100}%`);
+        aboutGlare.style.setProperty('--mouse-y', `${(frameY / rect.height) * 100}%`);
+      }
+
+      const tiltX = (frameY - rect.height / 2) / 30;
+      const tiltY = -(frameX - rect.width / 2) / 30;
+      aboutFrame.style.transform = `perspective(850px) rotateX(${Math.max(Math.min(tiltX, 8), -8)}deg) rotateY(${Math.max(Math.min(tiltY, 8), -8)}deg)`;
+    }
+  }
+});
+
+// Reset tilt when mouse leaves sections
+if (aboutFrame) {
+  aboutFrame.addEventListener('mouseleave', () => {
+    aboutFrame.style.transform = 'perspective(850px) rotateX(0deg) rotateY(0deg)';
+  });
+}
+
+if (heroStage) {
+  heroStage.addEventListener('mouseleave', () => {
+    if (heroPhoto) heroPhoto.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+    if (heroHalo) heroHalo.style.transform = 'translateX(-50%) translateY(0px)';
+  });
+}
+
+// ===== PROJECT CARDS 3D INTERACTIVE TILT =====
+document.querySelectorAll('.shot-wrapper').forEach(wrapper => {
+  const shot = wrapper.querySelector('.shot');
+  if (!shot) return;
+
+  wrapper.addEventListener('mousemove', (e) => {
+    const rect = wrapper.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const tiltX = (y - rect.height / 2) / 20;
+    const tiltY = -(x - rect.width / 2) / 20;
+    shot.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.03)`;
+  });
+
+  wrapper.addEventListener('mouseleave', () => {
+    shot.style.transform = 'perspective(900px) rotateY(-4deg) scale(1)';
   });
 });
 
-// ===== PHOTO CHECK: hide "Photo 1" label only when the image really loads =====
-document.querySelectorAll('.cutout, .shot').forEach(el => {
-  const m = el.getAttribute('style') && el.getAttribute('style').match(/url\(['"]?([^'")]+)['"]?\)/);
-  if (!m) return;
-  const img = new Image();
-  img.onload = () => el.classList.add('has-img');
-  img.src = m[1];
+// ===== MAGNETIC BUTTONS PHYSICS =====
+document.querySelectorAll('.pill, .circle, .lime, .enter-btn, .mute, .chat').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - (rect.left + rect.width / 2);
+    const y = e.clientY - (rect.top + rect.height / 2);
+    btn.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px)`;
+  });
+
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'translate(0px, 0px)';
+  });
 });
 
-// ===== ENTER GATE + MUSIC =====
-const SONG_START = 0;     // seconds: song ka jo hissa pehle chalana hai (beat drop), e.g. 20
-const MAX_VOLUME = 0.7;   // 0 se 1 ke beech
+// ===== PHOTO LOADING CHECK (HIDES FALLBACK LABELS) =====
+document.querySelectorAll('.cutout, .shot').forEach(el => {
+  const style = el.getAttribute('style');
+  if (!style) return;
+  const match = style.match(/url\(['"]?([^'")]+)['"]?\)/);
+  if (!match) return;
+  const img = new Image();
+  img.onload = () => el.classList.add('has-img');
+  img.src = match[1];
+});
+
+// ===== ENTER GATE & BACKGROUND MUSIC =====
+const SONG_START = 0;
+const MAX_VOLUME = 0.7;
 const gate = document.getElementById('gate');
 const bgm = document.getElementById('bgm');
 const muteBtn = document.getElementById('mute');
+const enterBtn = document.getElementById('enterBtn');
 
-document.getElementById('enterBtn').addEventListener('click', () => {
-  gate.classList.add('out');
-  document.body.classList.remove('locked');
-  setTimeout(() => gate.remove(), 900);
+if (enterBtn && gate) {
+  enterBtn.addEventListener('click', (e) => {
+    triggerSparkBurst(e.clientX, e.clientY);
+    gate.classList.add('out');
+    document.body.classList.remove('locked');
+    setTimeout(() => gate.remove(), 900);
 
-  bgm.volume = 0;
-  bgm.currentTime = SONG_START;
-  bgm.play().catch(() => {});          // agar audio/song.mp3 nahi mila to site phir bhi chalegi
-  let v = 0;
-  const fade = setInterval(() => {
-    v = Math.min(v + 0.05, MAX_VOLUME);
-    bgm.volume = v;
-    if (v >= MAX_VOLUME) clearInterval(fade);
-  }, 150);
-});
+    if (bgm) {
+      bgm.volume = 0;
+      bgm.currentTime = SONG_START;
+      bgm.play().catch(() => {});
 
-muteBtn.addEventListener('click', () => {
-  bgm.muted = !bgm.muted;
-  muteBtn.textContent = bgm.muted ? '🔇' : '🔊';
-});
+      let vol = 0;
+      const fadeInterval = setInterval(() => {
+        vol = Math.min(vol + 0.05, MAX_VOLUME);
+        bgm.volume = vol;
+        if (vol >= MAX_VOLUME) clearInterval(fadeInterval);
+      }, 150);
+    }
+  });
+}
+
+if (muteBtn && bgm) {
+  muteBtn.addEventListener('click', () => {
+    bgm.muted = !bgm.muted;
+    muteBtn.textContent = bgm.muted ? '🔇' : '🔊';
+  });
+}

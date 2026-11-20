@@ -1,145 +1,254 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sheetla Vishwakarma — Python Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sheetla Vishwakarma — Python Developer &amp; Web Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="locked">
-<!-- ENTER GATE: click = site opens + song starts -->
-<div class="gate" id="gate">
-  <p class="gate-top">SHEETLA VISHWAKARMA</p>
-  <h1 class="metal gate-title">ENTER</h1>
-  <p class="gate-sub">Not just a developer. <em>A problem solver.</em></p>
-  <button class="pill" id="enterBtn" type="button">Tap to enter ↗</button>
-</div>
-<audio id="bgm" src="audio/song.mp3" loop preload="auto"></audio>
-<button class="mute" id="mute" type="button" aria-label="Music on/off">🔊</button>
-
-<div class="progress" id="progress"></div>
-
-<header class="nav">
-  <a href="#home" class="logo">SHEETLA.</a>
-  <nav>
-    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a>
-    <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<!-- HERO -->
-<section id="home" class="hero">
-  <h1 class="metal giant">PORTFOLIO</h1>
-  <!-- PHOTO 1: images/hero.png (transparent background cutout, standing, arms crossed) -->
-  <div class="cutout hero-photo" style="background-image:url('images/hero.png')"><span>Photo 1</span></div>
-  <div class="hero-info">
-    <p class="role">Python <em>Developer</em></p>
-    <p class="small">Student &amp; Web Builder</p>
-    <div class="hero-btns"><a class="circle" href="#about">↙</a><a class="pill" href="#contact">Contact</a></div>
+  <!-- ENTER GATE: click = site opens + song starts -->
+  <div class="gate" id="gate">
+    <div class="gate-aura"></div>
+    <p class="gate-top"><span class="kashi-symbol">॥ काशी से कोड तक ॥</span> &bull; SHEETLA VISHWAKARMA</p>
+    <h1 class="metal gate-title">ENTER</h1>
+    <p class="gate-sub">Not just a developer. <em>A problem solver.</em></p>
+    <button class="pill enter-btn" id="enterBtn" type="button">
+      <span>Tap to enter ↗</span>
+      <i class="diya-glow"></i>
+    </button>
   </div>
-  <p class="avail">● Available for opportunities</p>
-  <a class="selected" href="#projects">Selected work ↗</a>
-</section>
 
-<!-- INTRO -->
-<section id="about" class="intro">
-  <h2 class="metal big">Intro</h2>
-  <div class="intro-grid">
-    <!-- PHOTO 2: images/about.jpg (transparent background cutout) -->
-    <div class="cutout about-photo" style="background-image:url('images/about.jpg')"><span>Photo 2</span></div>
-    <div class="glass">
-      <p>Hey, I'm <b>Sheetla</b>. I build websites and Python projects, and I enjoy turning ideas into things people can open and use.</p>
-      <p><b>Learning:</b> Python, HTML, CSS, JavaScript. Taught by Anjali Ma'am.</p>
-      <p><b>Education:</b> B.Tech IT, Goel Institute of Technology and Management.</p>
-      <p><b>Languages:</b> Hindi (Native), English.</p>
-      <a class="link" href="#projects">See my work ↗</a>
+  <audio id="bgm" src="audio/song.mp3" loop preload="auto"></audio>
+  <button class="mute" id="mute" type="button" aria-label="Music on/off">🔊</button>
+
+  <div class="progress" id="progress"></div>
+
+  <!-- AMBIENT BANARAS GHAT ATMOSPHERE BACKGROUND -->
+  <div class="banaras-ambient">
+    <div class="ambient-glow g1"></div>
+    <div class="ambient-glow g2"></div>
+    <div class="ambient-glow g3"></div>
+    <div class="ghat-water-line"></div>
+  </div>
+
+  <header class="nav">
+    <a href="#home" class="logo">SHEETLA<span class="logo-accent">.</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <h1 class="metal giant">PORTFOLIO</h1>
+
+    <div class="hero-stage" id="heroStage">
+      <div class="hero-halo" id="heroHalo"></div>
+      <div class="hero-ripple"></div>
+      <!-- PHOTO 1: images/hero.png (standing cutout portrait) -->
+      <div class="cutout hero-photo" id="heroPhoto" style="background-image:url('images/hero.png')"><span>Photo 1</span></div>
+      
+      <!-- Modern floating tags -->
+      <div class="hero-badge badge-left" id="badgeLeft">
+        <span class="badge-dot"></span>
+        <span>Python &amp; Logic</span>
+      </div>
+      <div class="hero-badge badge-right" id="badgeRight">
+        <span class="badge-spark">✦</span>
+        <span>Banaras Vibe &bull; Lucknow</span>
+      </div>
+    </div>
+
+    <div class="hero-info">
+      <div class="hero-subhead">
+        <span class="origin-tag">KASHI SPIRIT &bull; CODE MIND</span>
+      </div>
+      <p class="role">Python <em>Developer</em></p>
+      <p class="small">B.Tech IT Student &amp; Creative Web Builder</p>
+      <div class="hero-btns">
+        <a class="circle" href="#about" aria-label="Scroll to about">↙</a>
+        <a class="pill" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <p class="avail">● Available for opportunities</p>
+    <a class="selected" href="#projects">Selected work ↗</a>
+  </section>
+
+  <!-- INTRO -->
+  <section id="about" class="intro">
+    <h2 class="metal big">Intro</h2>
+    <div class="intro-grid">
+      <!-- PHOTO 2: images/about.jpg in a modern cool tech frame with holographic glare & scan beam -->
+      <div class="modern-frame rv" id="aboutFrame">
+        <div class="corner-marker tl">+</div>
+        <div class="corner-marker tr">+</div>
+        <div class="corner-marker bl">+</div>
+        <div class="corner-marker br">+</div>
+        <div class="frame-tag top-tag"><span class="pulse-dot"></span> XENON CORE TEAM</div>
+        <div class="cutout about-photo" style="background-image:url('images/about.jpg')"><span>Photo 2</span></div>
+        <div class="frame-tag btm-tag">Tech Fest &bull; Stage Moments</div>
+        <div class="hologram-glare" id="aboutGlare"></div>
+        <div class="scan-beam"></div>
+        <div class="frame-lens-flare"></div>
+      </div>
+
+      <div class="glass">
+        <div class="glass-eyebrow">
+          <span class="glass-pill">ABOUT ME</span>
+          <span class="glass-origin">✦ Roots in Banaras</span>
+        </div>
+        <p>Hey, I'm <b>Sheetla</b>. I build modern web projects and Python applications, driven by a passion for solving problems and creating software people enjoy using.</p>
+        <p><b>Learning:</b> Python, HTML5, CSS3, JavaScript. Guided &amp; taught by Anjali Ma'am.</p>
+        <p><b>Education:</b> B.Tech IT at Goel Institute of Technology and Management.</p>
+        <p><b>Philosophy:</b> Grounded like the timeless ghats of Kashi, focused and precise in every line of code.</p>
+        <div class="glass-action">
+          <a class="link" href="#projects">Explore my work ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="track">
+      <span>Python</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Git</span><span>VS Code</span><span>Flask</span><span>SQL</span><span>Banaras Vibe</span><span>CodeAlpha</span>
+      <span>Python</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Git</span><span>VS Code</span><span>Flask</span><span>SQL</span><span>Banaras Vibe</span><span>CodeAlpha</span>
     </div>
   </div>
-</section>
 
-<div class="marquee"><div class="track">
-  <span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git</span><span>VS Code</span><span>Flask</span><span>SQL</span>
-  <span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Git</span><span>VS Code</span><span>Flask</span><span>SQL</span>
-</div></div>
+  <!-- STATEMENT -->
+  <section class="statement">
+    <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+    <div class="float-card f1">Diwali Wish Site</div>
+    <div class="float-card f2">॥ काशी ✦ Kashi ॥</div>
+    <div class="float-card f3">Python Projects</div>
+    <h2 class="white giant2">DEVELOPER.</h2>
+    <p>Interfaces, logic, and quiet craft — where tradition meets modern software.</p>
+  </section>
 
-<!-- ENGINEER STATEMENT -->
-<section class="statement">
-  <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
-  <div class="float-card f1">Diwali Wish Site</div>
-  <div class="float-card f2">Portfolio</div>
-  <div class="float-card f3">Python Projects</div>
-  <h2 class="white giant2">DEVELOPER.</h2>
-  <p>Interfaces, logic, and everything underneath.</p>
-</section>
+  <!-- SERVICES -->
+  <section id="services" class="services">
+    <div class="section-tag">CAPABILITIES</div>
+    <h2 class="metal big">WHAT I<br>CAN DO</h2>
+    <ul class="rows">
+      <li><span>01</span><b>Python Programming</b><i>↘</i></li>
+      <li><span>02</span><b>Website Development</b><i>↘</i></li>
+      <li><span>03</span><b>Frontend Design</b><i>↘</i></li>
+      <li><span>04</span><b>Automation &amp; Scripts</b><i>↘</i></li>
+      <li><span>05</span><b>Data Handling &amp; CSV</b><i>↘</i></li>
+      <li><span>06</span><b>Tools &amp; Git Workflow</b><i>↘</i></li>
+    </ul>
+  </section>
 
-<!-- SERVICES -->
-<section id="services" class="services">
-  <h2 class="metal big">WHAT I<br>CAN DO</h2>
-  <ul class="rows">
-    <li><span>01</span><b>Python Programming</b><i>↘</i></li>
-    <li><span>02</span><b>Website Development</b><i>↘</i></li>
-    <li><span>03</span><b>Frontend Design</b><i>↘</i></li>
-    <li><span>04</span><b>Automation &amp; Scripts</b><i>↘</i></li>
-    <li><span>05</span><b>Data Handling</b><i>↘</i></li>
-    <li><span>06</span><b>Tools &amp; Workflow</b><i>↘</i></li>
-  </ul>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="projects">
-  <h2 class="white big">SELECTED WORK.</h2>
-  <article class="proj">
-    <!-- PROJECT IMAGE 1: images/project1.png -->
-    <div class="shot" style="background-image:url('images/project1.png')"><span>Project 1 image</span></div>
-    <div class="txt">
-      <h3 class="white">DIWALI WISH WEBSITE</h3>
-      <p>A festive wish website made for my teacher, with animations and greetings.</p>
-      <a class="lime" href="https://diwaliwishanjalimam.netlify.app/" target="_blank" rel="noopener">View project ↗</a>
-    </div>
-  </article>
-      <article class="proj rev">
-    <!-- PROJECT IMAGE 2: images/project2.png -->
-    <div class="shot" style="background-image:url('images/project2.png')"><span>Project 2 image</span></div>
-    <div class="txt">
-      <h3 class="white">RULE-BASED CHATBOT</h3>
-      <p>A Python chatbot built during my CodeAlpha internship. It replies to greetings, time, date and jokes using if-elif rules, functions and loops.</p>
-      <a class="lime" href="https://github.com/sheetlavishwakarma-IT/CodeAlpha_BasicChatbot" target="_blank" rel="noopener">View on GitHub ↗</a>
-    </div>
-  </article>
+  <!-- PROJECTS -->
+  <section id="projects" class="projects">
+    <div class="section-tag">PORTFOLIO</div>
+    <h2 class="white big">SELECTED WORK.</h2>
+    
     <article class="proj">
-    <!-- PROJECT IMAGE 3: images/project3.png -->
-    <div class="shot" style="background-image:url('images/project3.png')"><span>Project 3 image</span></div>
-    <div class="txt">
-      <h3 class="white">STOCK PORTFOLIO TRACKER</h3>
-      <p>A Python tool built during my CodeAlpha internship. It calculates total investment from stock quantities and saves the summary as a TXT or CSV file.</p>
-      <a class="lime" href="https://github.com/sheetlavishwakarma-IT/CodeAlpha_StockPortfolioTracker" target="_blank" rel="noopener">View on GitHub ↗</a>
+      <div class="shot-wrapper">
+        <div class="shot" style="background-image:url('images/project1.png')"><span>Project 1 image</span></div>
+      </div>
+      <div class="txt">
+        <span class="proj-badge">WEB &amp; FESTIVE</span>
+        <h3 class="white">DIWALI WISH WEBSITE</h3>
+        <p>A festive greeting website crafted for my teacher, featuring golden animations, warm diya sparkles, and personalized wishes.</p>
+        <a class="lime" href="https://diwaliwishanjalimam.netlify.app/" target="_blank" rel="noopener">View project ↗</a>
+      </div>
+    </article>
+
+    <article class="proj rev">
+      <div class="shot-wrapper">
+        <div class="shot" style="background-image:url('images/project2.png')"><span>Project 2 image</span></div>
+      </div>
+      <div class="txt">
+        <span class="proj-badge">PYTHON INTERNSHIP</span>
+        <h3 class="white">RULE-BASED CHATBOT</h3>
+        <p>A Python chatbot developed during my CodeAlpha internship. Handles conversational flows, greetings, time queries, and jokes using clean rule patterns and modular functions.</p>
+        <a class="lime" href="https://github.com/sheetlavishwakarma-IT/CodeAlpha_BasicChatbot" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="shot-wrapper">
+        <div class="shot" style="background-image:url('images/project3.png')"><span>Project 3 image</span></div>
+      </div>
+      <div class="txt">
+        <span class="proj-badge">FINANCE &amp; DATA</span>
+        <h3 class="white">STOCK PORTFOLIO TRACKER</h3>
+        <p>A Python investment tool built during my CodeAlpha internship. Computes real-time portfolio valuations from stock quantities and exports clear summaries to TXT or CSV formats.</p>
+        <a class="lime" href="https://github.com/sheetlavishwakarma-IT/CodeAlpha_StockPortfolioTracker" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+    </article>
+
+    <p class="more">More of my work is on <a href="https://github.com/sheetlavishwakarma-IT" target="_blank" rel="noopener">GitHub ↗</a> — open it to explore repositories &amp; experiments.</p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="exp">
+    <div class="section-tag">TIMELINE</div>
+    <h2 class="metal big">JOURNEY</h2>
+    <div class="item">
+      <time>2026</time>
+      <div>
+        <h3>Built Diwali Wish Websites</h3>
+        <p>Designed and launched animated celebratory sites for mentors &amp; family.</p>
+      </div>
+      <i>↗</i>
     </div>
-  </article>git status
-  <p class="more">More of my work is on <a href="https://github.com/sheetlavishwakarma-IT" target="_blank" rel="noopener">GitHub ↗</a> — open it to see everything.</p>
-</section>
+    <div class="item">
+      <time>2026</time>
+      <div>
+        <h3>Crafted Personal Portfolio</h3>
+        <p>Engineered an aesthetic dark-mode portfolio infused with cultural identity and modern interactive web design.</p>
+      </div>
+      <i>↗</i>
+    </div>
+    <div class="item">
+      <time>2025</time>
+      <div>
+        <h3>CodeAlpha Internship &amp; Python Depth</h3>
+        <p>Strengthened core algorithmic problem solving, automated scripts, and data utilities.</p>
+      </div>
+      <i>↗</i>
+    </div>
+  </section>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="exp">
-  <h2 class="metal big">JOURNEY</h2>
-  <div class="item"><time>2026</time><div><h3>Built Diwali wish websites</h3><p>Made festive websites for my teacher and family.</p></div><i>↗</i></div>
-  <div class="item"><time>2026</time><div><h3>Started this portfolio</h3><p>Designing my own website from scratch.</p></div><i>↗</i></div>
-  <div class="item"><time>2025</time><div><h3>Started learning Python</h3><p>Began my development journey.</p></div><i>↗</i></div>
-</section>
+  <!-- CONTACT -->
+  <footer id="contact" class="contact">
+    <div class="links">
+      <a href="https://github.com/sheetlavishwakarma-IT" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="mailto:sheetlavishwakarma09@gmail.com">Gmail ↗</a>
+      <a href="https://www.linkedin.com/in/sheetla-vishwakarma-94a1623a1/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="kashi-footnote">॥ हर हर गंगे &bull; From Varanasi to the World of Code ॥</div>
+    <h2 class="bigname" id="bigName" aria-label="SHEETLA VISHWAKARMA">
+      <span class="name-row">
+        <span class="char" style="--i:0">S</span><span class="char" style="--i:1">H</span><span class="char" style="--i:2">E</span><span class="char" style="--i:3">E</span><span class="char" style="--i:4">T</span><span class="char" style="--i:5">L</span><span class="char" style="--i:6">A</span>
+      </span>
+      <span class="name-break"></span>
+      <span class="name-row">
+        <span class="char" style="--i:7">V</span><span class="char" style="--i:8">I</span><span class="char" style="--i:9">S</span><span class="char" style="--i:10">H</span><span class="char" style="--i:11">W</span><span class="char" style="--i:12">A</span><span class="char" style="--i:13">K</span><span class="char" style="--i:14">A</span><span class="char" style="--i:15">R</span><span class="char" style="--i:16">M</span><span class="char" style="--i:17">A</span>
+      </span>
+    </h2>
+    <p class="copy">© 2026 Sheetla Vishwakarma. All rights reserved.</p>
+  </footer>
 
-<!-- CONTACT -->
-<footer id="contact" class="contact">
-  <div class="links">
-    <a href="https://github.com/sheetlavishwakarma-IT">GitHub ↗</a>
-    <a href="mailto:sheetlavishwakarma09@gmail.com">Gmail ↗</a>
-    <a href="https://www.linkedin.com/in/sheetla-vishwakarma-94a1623a1/" target="_blank" rel="noopener">LinkedIn ↗</a>
-  </div>
-  <h2 class="bigname">SHEETLA<br>VISHWAKARMA</h2>
-  <p class="copy">© 2026 Sheetla Vishwakarma. All rights reserved.</p>
-</footer>
-
-<a class="chat" href="#contact"><i></i>Say hello</a>
-<script src="script.js"></script>
+  <a class="chat" href="#contact"><i></i>Say hello</a>
+  <script src="script.js"></script>
 </body>
+
 </html>
