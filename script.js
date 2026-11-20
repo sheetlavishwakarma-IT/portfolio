@@ -22,49 +22,19 @@ watchIds.forEach(id => {
   if (el) navObserver.observe(el);
 });
 
-// ===== BANARAS VIBE: FLOATING DIYA EMBERS =====
-// Subtle warm glowing embers drifting up like floating diyas on the holy Ganga
+// ===== CLICK SPARK BURST (SLEEK MICRO-INTERACTION) =====
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (!prefersReducedMotion) {
-  const createDiyaEmber = () => {
-    if (document.querySelectorAll('.diya-ember').length > 14) return;
-
-    const ember = document.createElement('div');
-    ember.className = 'diya-ember';
-    
-    const size = Math.random() * 5 + 3; // 3px to 8px
-    const startX = Math.random() * 100; // 0vw to 100vw
-    const driftX = (Math.random() - 0.5) * 80;
-    const duration = Math.random() * 6 + 7;
-
-    ember.style.width = `${size}px`;
-    ember.style.height = `${size}px`;
-    ember.style.left = `${startX}vw`;
-    ember.style.setProperty('--drift-x', `${driftX}px`);
-    ember.style.animationDuration = `${duration}s`;
-
-    document.body.appendChild(ember);
-
-    setTimeout(() => {
-      ember.remove();
-    }, duration * 1000);
-  };
-
-  setInterval(createDiyaEmber, 850);
-}
-
-// ===== CLICK SPARK BURST (CELEBRATORY DIYA SPARKLES) =====
 const triggerSparkBurst = (x, y) => {
   if (prefersReducedMotion) return;
-  const sparkCount = 9;
+  const sparkCount = 8;
   for (let i = 0; i < sparkCount; i++) {
     const spark = document.createElement('div');
     spark.className = 'click-spark';
     
-    const size = Math.random() * 5 + 3;
-    const angle = (Math.PI * 2 / sparkCount) * i + (Math.random() - 0.5) * 0.5;
-    const distance = Math.random() * 50 + 25;
+    const size = Math.random() * 4 + 3;
+    const angle = (Math.PI * 2 / sparkCount) * i + (Math.random() - 0.5) * 0.4;
+    const distance = Math.random() * 45 + 20;
     const tx = Math.cos(angle) * distance;
     const ty = Math.sin(angle) * distance;
 
