@@ -31,7 +31,7 @@ const triggerSparkBurst = (x, y) => {
   for (let i = 0; i < sparkCount; i++) {
     const spark = document.createElement('div');
     spark.className = 'click-spark';
-    
+
     const size = Math.random() * 4 + 3;
     const angle = (Math.PI * 2 / sparkCount) * i + (Math.random() - 0.5) * 0.4;
     const distance = Math.random() * 45 + 20;
@@ -130,7 +130,7 @@ window.addEventListener('mousemove', (e) => {
     const tiltX = -y * 14;
     const tiltY = x * 16;
     heroPhoto.style.transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
-    
+
     if (heroHalo) {
       heroHalo.style.transform = `translateX(calc(-50% + ${-x * 30}px)) translateY(${-y * 20}px) scale(1.04)`;
     }
@@ -296,7 +296,7 @@ if (enterBtn && gate) {
     if (bgm) {
       bgm.volume = 0;
       bgm.currentTime = SONG_START;
-      bgm.play().catch(() => {});
+      bgm.play().catch(() => { });
 
       let vol = 0;
       const fadeInterval = setInterval(() => {
