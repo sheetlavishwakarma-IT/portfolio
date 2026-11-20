@@ -94,6 +94,60 @@ section, footer {
   100% { transform: translate(40px, 60px) scale(1.15); }
 }
 
+/* ===== SPRING FALLING LEAVES (GENTLE 3D BREEZE DRIFT) ===== */
+.spring-leaf {
+  position: fixed;
+  top: -35px;
+  pointer-events: none;
+  z-index: 12;
+  will-change: transform, opacity;
+  animation: springLeafDrift linear forwards;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+}
+
+.spring-leaf.type-leaf {
+  border-radius: 0% 75% 0% 75%;
+  background: linear-gradient(135deg, rgba(200, 243, 29, 0.85) 0%, rgba(101, 163, 13, 0.75) 100%);
+}
+
+.spring-leaf.type-leaf-alt {
+  border-radius: 75% 0% 75% 0%;
+  background: linear-gradient(135deg, rgba(163, 230, 53, 0.85) 0%, rgba(74, 222, 128, 0.7) 100%);
+}
+
+.spring-leaf.type-petal {
+  border-radius: 50% 50% 50% 0%;
+  background: linear-gradient(135deg, rgba(254, 205, 211, 0.85) 0%, rgba(244, 114, 182, 0.7) 100%);
+}
+
+.spring-leaf.type-petal-alt {
+  border-radius: 0% 50% 50% 50%;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.85) 0%, rgba(251, 191, 36, 0.7) 100%);
+}
+
+@keyframes springLeafDrift {
+  0% {
+    transform: translateY(0) translateX(0) rotateZ(var(--rz-start, 0deg)) rotateY(0deg) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  35% {
+    transform: translateY(38vh) translateX(var(--drift-mid, 35px)) rotateZ(140deg) rotateY(180deg) scale(1);
+  }
+  70% {
+    transform: translateY(78vh) translateX(var(--drift-alt, -25px)) rotateZ(280deg) rotateY(360deg) scale(0.95);
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(115vh) translateX(var(--drift-end, 60px)) rotateZ(420deg) rotateY(540deg) scale(0.7);
+    opacity: 0;
+  }
+}
+
 /* Click Spark Bursts */
 .click-spark {
   position: fixed;

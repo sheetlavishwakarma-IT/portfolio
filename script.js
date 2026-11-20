@@ -225,6 +225,58 @@ document.querySelectorAll('.cutout, .shot').forEach(el => {
   img.src = match[1];
 });
 
+// ===== SPRING FALLING LEAVES (GENTLE BREEZE DRIFT) =====
+const leafTypes = ['type-leaf', 'type-leaf-alt', 'type-petal', 'type-petal-alt'];
+
+const spawnSpringLeaf = (startY = null) => {
+  if (prefersReducedMotion) return;
+  if (document.querySelectorAll('.spring-leaf').length > 28) return;
+
+  const leaf = document.createElement('div');
+  const type = leafTypes[Math.floor(Math.random() * leafTypes.length)];
+  leaf.className = `spring-leaf ${type}`;
+
+  const w = Math.random() * 12 + 14;
+  const h = Math.random() * 14 + 18;
+  const startX = Math.random() * 100;
+  const driftMid = (Math.random() - 0.5) * 90;
+  const driftAlt = (Math.random() - 0.5) * 80;
+  const driftEnd = (Math.random() - 0.5) * 120;
+  const rzStart = Math.random() * 360;
+  const duration = Math.random() * 5 + 7;
+
+  leaf.style.width = `${w}px`;
+  leaf.style.height = `${h}px`;
+  leaf.style.left = `${startX}vw`;
+  if (startY !== null) {
+    leaf.style.top = `${startY}vh`;
+  }
+  leaf.style.setProperty('--drift-mid', `${driftMid}px`);
+  leaf.style.setProperty('--drift-alt', `${driftAlt}px`);
+  leaf.style.setProperty('--drift-end', `${driftEnd}px`);
+  leaf.style.setProperty('--rz-start', `${rzStart}deg`);
+  leaf.style.animationDuration = `${duration}s`;
+
+  document.body.appendChild(leaf);
+  setTimeout(() => leaf.remove(), duration * 1000);
+};
+
+let springShowerStarted = false;
+const triggerSpringShower = () => {
+  if (springShowerStarted) return;
+  springShowerStarted = true;
+
+  // Immediate gentle shower of leaves across screen on enter
+  for (let i = 0; i < 20; i++) {
+    setTimeout(() => {
+      spawnSpringLeaf(Math.random() * 80 - 20);
+    }, i * 70);
+  }
+
+  // Steady ongoing gentle drift of spring leaves
+  setInterval(() => spawnSpringLeaf(), 750);
+};
+
 // ===== ENTER GATE & BACKGROUND MUSIC =====
 const SONG_START = 0;
 const MAX_VOLUME = 0.7;
@@ -236,6 +288,7 @@ const enterBtn = document.getElementById('enterBtn');
 if (enterBtn && gate) {
   enterBtn.addEventListener('click', (e) => {
     triggerSparkBurst(e.clientX, e.clientY);
+    triggerSpringShower();
     gate.classList.add('out');
     document.body.classList.remove('locked');
     setTimeout(() => gate.remove(), 900);
