@@ -66,7 +66,7 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.big, .glass, .modern-frame, .statement h2, .statement p, .rows li, .proj, .item, .links a').forEach(el => {
+document.querySelectorAll('.big, .glass, .modern-frame, .statement h2, .statement p, .rows li, .proj, .intern-card, .item, .links a').forEach(el => {
   el.classList.add('rv');
   if (el.matches('.rows li, .item, .links a')) {
     const siblings = [...el.parentNode.children];

@@ -30,6 +30,7 @@ portfolio/
 ├── images/
 │   ├── hero.png
 │   ├── about.jpg
+│   ├── codealpha-internship.png
 │   ├── project-ai-chatbot.png
 │   ├── project-desi-tekken.png
 │   ├── project-basic-chatbot.png
@@ -56,6 +57,10 @@ No build tools or installation needed.
 - **Rule-Based Chatbot** — Python rule-based chatbot built during the CodeAlpha internship. [GitHub](https://github.com/sheetlavishwakarma-IT/CodeAlpha_BasicChatbot)
 - **Stock Portfolio Tracker** — Python investment tracker with TXT/CSV export. [GitHub](https://github.com/sheetlavishwakarma-IT/CodeAlpha_StockPortfolioTracker)
 - **Developer Portfolio** — personal portfolio website with dark theme and lime accents. [GitHub](https://github.com/sheetlavishwakarma-IT/portfolio) | [Live Site](https://sheetlavishwakarma-it.github.io/portfolio/)
+
+## Internship
+
+- **CodeAlpha — Python Programming Intern** (Aug – Sep 2026, Hybrid · Credential ID: `CA/DF1/242408`) — [View Certificate](https://www.linkedin.com/in/sheetla-vishwakarma-94a1623a1/overlay/Certifications/275734467/treasury/?profileId=ACoAAGJx1MoB3qrWXmL6KPDAEMJOFQQ6y4D_0lQ)
 
 ## Contact
 
