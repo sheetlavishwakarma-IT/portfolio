@@ -6,6 +6,23 @@ window.addEventListener('scroll', () => {
   if (bar) bar.style.width = progress + '%';
 }, { passive: true });
 
+// ===== MOBILE NAV DRAWER =====
+const navbar = document.getElementById('navbar');
+const navToggle = document.getElementById('navToggle');
+if (navbar && navToggle) {
+  navToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = navbar.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  navbar.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', () => {
+      navbar.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
 // ===== ACTIVE NAVIGATION HIGHLIGHT =====
 const links = document.querySelectorAll('.nav nav a');
 const watchIds = ['home', 'about', 'services', 'projects', 'experience', 'contact'];
@@ -210,7 +227,7 @@ document.querySelectorAll('.pill, .circle, .lime, .enter-btn, .mute, .chat').for
   });
 
   btn.addEventListener('mouseleave', () => {
-    btn.style.transform = 'translate(0px, 0px)';
+    btn.style.transform = '';
   });
 });
 
