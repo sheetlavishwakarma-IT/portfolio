@@ -30,7 +30,11 @@ portfolio/
 ├── images/
 │   ├── hero.png
 │   ├── about.jpg
-│   └── project1.png
+│   ├── project-ai-chatbot.png
+│   ├── project-desi-tekken.png
+│   ├── project-basic-chatbot.png
+│   ├── project-stock-tracker.png
+│   └── project-portfolio.png
 └── audio/
     └── song.mp3
 ```
@@ -47,7 +51,11 @@ No build tools or installation needed.
 
 ## Projects Featured
 
-- **Diwali Wish Website** — a festive wish website with animations and greetings. [View project](https://diwaliwishanjalimam.netlify.app/)
+- **AI College Chatbot** — full-stack NLP college assistant built with Flask, scikit-learn, and SQLite. [GitHub](https://github.com/sheetlavishwakarma-IT/Ai-chatbot) | [Live Demo](https://sheetlavishwakarma-it.github.io/Ai-chatbot/)
+- **Desi Tekken** — Tekken-style 2D fighting game in HTML, CSS, and JavaScript. [GitHub](https://github.com/sheetlavishwakarma-IT/desi-tekken) | [Play Live](https://sheetlavishwakarma-it.github.io/desi-tekken/)
+- **Rule-Based Chatbot** — Python rule-based chatbot built during the CodeAlpha internship. [GitHub](https://github.com/sheetlavishwakarma-IT/CodeAlpha_BasicChatbot)
+- **Stock Portfolio Tracker** — Python investment tracker with TXT/CSV export. [GitHub](https://github.com/sheetlavishwakarma-IT/CodeAlpha_StockPortfolioTracker)
+- **Developer Portfolio** — personal portfolio website with dark theme and lime accents. [GitHub](https://github.com/sheetlavishwakarma-IT/portfolio) | [Live Site](https://sheetlavishwakarma-it.github.io/portfolio/)
 
 ## Contact
 

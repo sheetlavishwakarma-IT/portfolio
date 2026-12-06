@@ -1065,6 +1065,30 @@ section, footer {
   box-shadow: 0 0 24px rgba(200, 243, 29, 0.6);
 }
 
+.proj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.ghost {
+  display: inline-block;
+  border: 1px solid #444;
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, color 0.25s;
+}
+
+.ghost:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
 .more {
   color: var(--mute);
   font-size: 15px;
