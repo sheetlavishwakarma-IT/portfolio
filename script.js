@@ -242,61 +242,67 @@ document.querySelectorAll('.cutout, .shot').forEach(el => {
   img.src = match[1];
 });
 
-// ===== SPRING FALLING LEAVES (GENTLE BREEZE DRIFT) =====
-const leafTypes = ['type-leaf', 'type-leaf-alt', 'type-petal', 'type-petal-alt'];
-
-const spawnSpringLeaf = (startY = null) => {
+// ===== STUDIO ENTER EFFECT (SHOCKWAVE RINGS + AMBIENT MOTES + AUDIO TOAST) =====
+const spawnAmbientMote = () => {
   if (prefersReducedMotion) return;
-  if (document.querySelectorAll('.spring-leaf').length > 28) return;
+  if (document.querySelectorAll('.ambient-mote').length >= 16) return;
 
-  const leaf = document.createElement('div');
-  const type = leafTypes[Math.floor(Math.random() * leafTypes.length)];
-  leaf.className = `spring-leaf ${type}`;
+  const mote = document.createElement('div');
+  mote.className = Math.random() > 0.45 ? 'ambient-mote' : 'ambient-mote cool';
 
-  const w = Math.random() * 12 + 14;
-  const h = Math.random() * 14 + 18;
-  const startX = Math.random() * 100;
-  const driftMid = (Math.random() - 0.5) * 90;
-  const driftAlt = (Math.random() - 0.5) * 80;
-  const driftEnd = (Math.random() - 0.5) * 120;
-  const rzStart = Math.random() * 360;
-  const duration = Math.random() * 5 + 7;
+  const size = Math.random() * 3 + 2;
+  const duration = Math.random() * 7 + 9;
+  const drift = (Math.random() - 0.5) * 80;
+  const opacity = (Math.random() * 0.3 + 0.2).toFixed(2);
 
-  leaf.style.width = `${w}px`;
-  leaf.style.height = `${h}px`;
-  leaf.style.left = `${startX}vw`;
-  if (startY !== null) {
-    leaf.style.top = `${startY}vh`;
-  }
-  leaf.style.setProperty('--drift-mid', `${driftMid}px`);
-  leaf.style.setProperty('--drift-alt', `${driftAlt}px`);
-  leaf.style.setProperty('--drift-end', `${driftEnd}px`);
-  leaf.style.setProperty('--rz-start', `${rzStart}deg`);
-  leaf.style.animationDuration = `${duration}s`;
+  mote.style.width = `${size}px`;
+  mote.style.height = `${size}px`;
+  mote.style.left = `${Math.random() * 100}vw`;
+  mote.style.setProperty('--mote-drift', `${drift}px`);
+  mote.style.setProperty('--mote-op', opacity);
+  mote.style.animationDuration = `${duration}s`;
 
-  document.body.appendChild(leaf);
-  setTimeout(() => leaf.remove(), duration * 1000);
+  document.body.appendChild(mote);
+  setTimeout(() => mote.remove(), duration * 1000);
 };
 
-let springShowerStarted = false;
-const triggerSpringShower = () => {
-  if (springShowerStarted) return;
-  springShowerStarted = true;
-
-  // Immediate gentle shower of leaves across screen on enter
-  for (let i = 0; i < 20; i++) {
-    setTimeout(() => {
-      spawnSpringLeaf(Math.random() * 80 - 20);
-    }, i * 70);
+let motesStarted = false;
+const triggerStudioEntrance = (x, y) => {
+  if (!prefersReducedMotion) {
+    ['enter-ring', 'enter-ring secondary'].forEach((cls, idx) => {
+      setTimeout(() => {
+        const ring = document.createElement('div');
+        ring.className = cls;
+        ring.style.left = `${x}px`;
+        ring.style.top = `${y}px`;
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 1400);
+      }, idx * 140);
+    });
   }
 
-  // Steady ongoing gentle drift of spring leaves
-  setInterval(() => spawnSpringLeaf(), 750);
+  if (!motesStarted) {
+    motesStarted = true;
+    for (let i = 0; i < 8; i++) {
+      setTimeout(() => spawnAmbientMote(), i * 350);
+    }
+    setInterval(() => spawnAmbientMote(), 1100);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = 'audio-toast';
+  toast.innerHTML = '<i></i><span>Now Playing · Deep Haze</span>';
+  document.body.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.add('show'));
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 450);
+  }, 4200);
 };
 
 // ===== ENTER GATE & BACKGROUND MUSIC =====
 const SONG_START = 0;
-const MAX_VOLUME = 0.7;
+const MAX_VOLUME = 0.65;
 const gate = document.getElementById('gate');
 const bgm = document.getElementById('bgm');
 const muteBtn = document.getElementById('mute');
@@ -304,8 +310,10 @@ const enterBtn = document.getElementById('enterBtn');
 
 if (enterBtn && gate) {
   enterBtn.addEventListener('click', (e) => {
-    triggerSparkBurst(e.clientX, e.clientY);
-    triggerSpringShower();
+    const cx = e.clientX || window.innerWidth / 2;
+    const cy = e.clientY || window.innerHeight / 2;
+    triggerSparkBurst(cx, cy);
+    triggerStudioEntrance(cx, cy);
     gate.classList.add('out');
     document.body.classList.remove('locked');
     setTimeout(() => gate.remove(), 900);
