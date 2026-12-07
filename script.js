@@ -346,3 +346,43 @@ if (muteBtn && bgm) {
     muteBtn.textContent = bgm.muted ? '🔇' : '🔊';
   });
 }
+
+// ===== PRE-DRAFTED CONTACT EMAIL SYNC & COPY =====
+const mailSubject = document.getElementById('mailSubject');
+const mailBody = document.getElementById('mailBody');
+const sendGmailBtn = document.getElementById('sendGmailBtn');
+const sendMailtoBtn = document.getElementById('sendMailtoBtn');
+const copyDraftBtn = document.getElementById('copyDraftBtn');
+const CONTACT_EMAIL = 'sheetlavishwakarma09@gmail.com';
+
+const syncDraftLinks = () => {
+  if (!mailSubject || !mailBody) return;
+  const su = encodeURIComponent(mailSubject.value.trim());
+  const body = encodeURIComponent(mailBody.value);
+  if (sendGmailBtn) {
+    sendGmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${su}&body=${body}`;
+  }
+  if (sendMailtoBtn) {
+    sendMailtoBtn.href = `mailto:${CONTACT_EMAIL}?subject=${su}&body=${body}`;
+  }
+};
+
+if (mailSubject && mailBody) {
+  mailSubject.addEventListener('input', syncDraftLinks);
+  mailBody.addEventListener('input', syncDraftLinks);
+  syncDraftLinks();
+}
+
+if (copyDraftBtn && mailSubject && mailBody) {
+  copyDraftBtn.addEventListener('click', async () => {
+    const text = `To: ${CONTACT_EMAIL}\nSubject: ${mailSubject.value}\n\n${mailBody.value}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyDraftBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyDraftBtn.textContent = 'Copy Draft'; }, 2200);
+    } catch {
+      copyDraftBtn.textContent = CONTACT_EMAIL;
+      setTimeout(() => { copyDraftBtn.textContent = 'Copy Draft'; }, 2500);
+    }
+  });
+}

@@ -60,6 +60,7 @@ section, footer {
 .exp .big,
 .intern-card,
 .exp .item,
+.contact-box,
 .contact .links {
   max-width: 1240px;
   margin-inline: auto;
@@ -1321,6 +1322,93 @@ section, footer {
   overflow: hidden;
 }
 
+.contact-box {
+  background: rgba(18, 16, 26, 0.7);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  padding: 36px;
+  margin-bottom: 56px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(200, 243, 29, 0.04);
+}
+
+.contact-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.contact-title {
+  font-size: clamp(26px, 3.2vw, 40px);
+  margin-bottom: 8px;
+}
+
+.contact-sub {
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.contact-email-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lime);
+  background: rgba(200, 243, 29, 0.08);
+  border: 1px solid rgba(200, 243, 29, 0.28);
+  padding: 8px 16px;
+  border-radius: 30px;
+  word-break: break-all;
+}
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background: rgba(8, 7, 11, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: #f5f4f8;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 3px rgba(200, 243, 29, 0.14);
+}
+
+.copy-btn {
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
 .links {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1693,7 +1781,7 @@ body.locked {
   }
   .selected { display: none; }
   .intro-grid, .proj, .proj.rev, .intern-card { grid-template-columns: 1fr; }
-  .intern-card { padding: 22px; }
+  .intern-card, .contact-box { padding: 22px; }
   .proj.rev .shot-wrapper { order: 0; }
   .float-card { display: none; }
   .item { grid-template-columns: 82px 1fr 24px; gap: 14px; }
