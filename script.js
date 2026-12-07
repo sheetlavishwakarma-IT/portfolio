@@ -242,23 +242,30 @@ document.querySelectorAll('.cutout, .shot').forEach(el => {
   img.src = match[1];
 });
 
-// ===== STUDIO ENTER EFFECT (SHOCKWAVE RINGS + AMBIENT MOTES + AUDIO TOAST) =====
-const spawnAmbientMote = () => {
+// ===== STUDIO ENTER EFFECT (SHOCKWAVE RINGS + FLOATING CODE GLYPHS + AUDIO TOAST) =====
+const CODE_GLYPHS = ['</>', '{ }', '✦', '◆', '()', '=>', '01', '★'];
+
+const spawnAmbientMote = (startBottom = null) => {
   if (prefersReducedMotion) return;
-  if (document.querySelectorAll('.ambient-mote').length >= 16) return;
+  if (document.querySelectorAll('.ambient-mote').length >= 18) return;
 
   const mote = document.createElement('div');
   mote.className = Math.random() > 0.45 ? 'ambient-mote' : 'ambient-mote cool';
+  mote.textContent = CODE_GLYPHS[Math.floor(Math.random() * CODE_GLYPHS.length)];
 
-  const size = Math.random() * 3 + 2;
-  const duration = Math.random() * 7 + 9;
-  const drift = (Math.random() - 0.5) * 80;
-  const opacity = (Math.random() * 0.3 + 0.2).toFixed(2);
+  const fontSize = Math.random() * 5 + 11;
+  const duration = Math.random() * 6 + 9;
+  const drift = (Math.random() - 0.5) * 100;
+  const rot = (Math.random() - 0.5) * 35;
+  const opacity = (Math.random() * 0.35 + 0.35).toFixed(2);
 
-  mote.style.width = `${size}px`;
-  mote.style.height = `${size}px`;
-  mote.style.left = `${Math.random() * 100}vw`;
+  mote.style.fontSize = `${fontSize}px`;
+  mote.style.left = `${Math.random() * 94 + 3}vw`;
+  if (startBottom !== null) {
+    mote.style.bottom = `${startBottom}vh`;
+  }
   mote.style.setProperty('--mote-drift', `${drift}px`);
+  mote.style.setProperty('--mote-rot', `${rot}deg`);
   mote.style.setProperty('--mote-op', opacity);
   mote.style.animationDuration = `${duration}s`;
 
@@ -283,15 +290,15 @@ const triggerStudioEntrance = (x, y) => {
 
   if (!motesStarted) {
     motesStarted = true;
-    for (let i = 0; i < 8; i++) {
-      setTimeout(() => spawnAmbientMote(), i * 350);
+    for (let i = 0; i < 10; i++) {
+      setTimeout(() => spawnAmbientMote(Math.random() * 40), i * 180);
     }
-    setInterval(() => spawnAmbientMote(), 1100);
+    setInterval(() => spawnAmbientMote(), 950);
   }
 
   const toast = document.createElement('div');
   toast.className = 'audio-toast';
-  toast.innerHTML = '<i></i><span>Now Playing · Deep Haze</span>';
+  toast.innerHTML = '<i></i><span>Now Playing · Chill Wave</span>';
   document.body.appendChild(toast);
   requestAnimationFrame(() => toast.classList.add('show'));
   setTimeout(() => {

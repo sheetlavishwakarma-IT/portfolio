@@ -147,34 +147,36 @@ section, footer {
 
 .ambient-mote {
   position: fixed;
-  bottom: -16px;
-  border-radius: 50%;
+  bottom: -24px;
   pointer-events: none;
-  z-index: 3;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(200, 243, 29, 0.75) 55%, transparent 100%);
-  box-shadow: 0 0 10px rgba(200, 243, 29, 0.45);
+  z-index: 6;
+  font-family: monospace;
+  font-weight: 700;
+  color: rgba(200, 243, 29, 0.55);
+  text-shadow: 0 0 12px rgba(200, 243, 29, 0.45);
   will-change: transform, opacity;
   animation: moteRise linear forwards;
+  user-select: none;
 }
 
 .ambient-mote.cool {
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(56, 189, 248, 0.75) 55%, transparent 100%);
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+  color: rgba(56, 189, 248, 0.55);
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
 }
 
 @keyframes moteRise {
   0% {
-    transform: translateY(0) translateX(0) scale(0.6);
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.75);
     opacity: 0;
   }
   15% {
-    opacity: var(--mote-op, 0.45);
+    opacity: var(--mote-op, 0.65);
   }
   80% {
-    opacity: var(--mote-op, 0.45);
+    opacity: var(--mote-op, 0.65);
   }
   100% {
-    transform: translateY(-108vh) translateX(var(--mote-drift, 30px)) scale(1.1);
+    transform: translateY(-112vh) translateX(var(--mote-drift, 40px)) rotate(var(--mote-rot, 18deg)) scale(1.05);
     opacity: 0;
   }
 }

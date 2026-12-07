@@ -37,7 +37,7 @@ portfolio/
 │   ├── project-stock-tracker.png
 │   └── project-portfolio.png
 └── audio/
-    └── song.mp3
+    └── bgm.mp3
 ```
 
 ## Run Locally
@@ -70,6 +70,6 @@ No build tools or installation needed.
 
 ---
 
-Music: "Deep Haze" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0.
+Music: "Chill Wave" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0.
 
 © 2026 Sheetla Vishwakarma. All rights reserved.
