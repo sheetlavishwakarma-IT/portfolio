@@ -852,23 +852,31 @@ if (copyDraftBtn && mailSubject && mailBody) {
   });
 }
 
-// ===== OPTIONAL FLOATING BGM TOGGLE =====
+// ===== CONTINUOUS AUTOPLAY BGM (NO BUTTON) =====
 const bgm = document.getElementById('bgm');
-const audioToggle = document.getElementById('audioToggle');
-const audioLabel = document.getElementById('audioLabel');
 
-if (bgm && audioToggle && audioLabel) {
+if (bgm) {
   bgm.volume = 0.55;
-  audioToggle.addEventListener('click', () => {
-    if (bgm.paused) {
-      bgm.play().then(() => {
-        audioToggle.classList.add('playing');
-        audioLabel.textContent = 'Baila Lento · Playing';
-      }).catch(() => {});
-    } else {
-      bgm.pause();
-      audioToggle.classList.remove('playing');
-      audioLabel.textContent = 'Play BGM';
+  bgm.loop = true;
+
+  const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+  const cleanupUnlock = () => {
+    unlockEvents.forEach((ev) => window.removeEventListener(ev, tryPlayBgm, true));
+  };
+
+  const tryPlayBgm = () => {
+    if (!bgm.paused) {
+      cleanupUnlock();
+      return;
     }
-  });
+    const p = bgm.play();
+    if (p && typeof p.then === 'function') {
+      p.then(cleanupUnlock).catch(() => {});
+    }
+  };
+
+  tryPlayBgm();
+  window.addEventListener('load', tryPlayBgm);
+  bgm.addEventListener('ended', () => { bgm.currentTime = 0; bgm.play().catch(() => {}); });
+  unlockEvents.forEach((ev) => window.addEventListener(ev, tryPlayBgm, { capture: true, passive: true }));
 }
