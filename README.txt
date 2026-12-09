@@ -6,7 +6,7 @@ A modern interactive developer portfolio built with vanilla HTML, CSS, and JavaS
 
 ## Highlights
 
-- **Hero & Project Strip:** Cutout portrait over a continuously scrolling project strip with optional `Chill Wave` background music toggle
+- **Hero & Project Strip:** Cutout portrait over a continuously scrolling project strip with optional `Baila Lento` background music toggle
 - **Scroll-Scrubbed Portals:** Blue arch metrics reveal and expanding cream editorial About portal
 - **3D Curved Coverflow & Split-Screen Viewer:** Showcases all 5 GitHub repositories (`Ai-chatbot`, `desi-tekken`, `CodeAlpha_StockPortfolioTracker`, `CodeAlpha_BasicChatbot`, `portfolio`)
 - **Interactive Physics Skills:** Draggable, colliding skill bubbles resting on a rising curved wave
@@ -37,7 +37,7 @@ portfolio/
 │   ├── project-stock-tracker.png
 │   └── project-portfolio.png
 └── audio/
-    └── bgm.mp3
+    └── baila-lento.mp3
 ```
 
 ## Projects Featured
@@ -60,6 +60,6 @@ portfolio/
 
 ---
 
-Music: "Chill Wave" by Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0.
+Music: "Baila Lento" (portfolio background music).
 
 © 2026 Sheetla Vishwakarma. All rights reserved.

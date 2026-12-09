@@ -863,7 +863,7 @@ if (bgm && audioToggle && audioLabel) {
     if (bgm.paused) {
       bgm.play().then(() => {
         audioToggle.classList.add('playing');
-        audioLabel.textContent = 'Chill Wave · Playing';
+        audioLabel.textContent = 'Baila Lento · Playing';
       }).catch(() => {});
     } else {
       bgm.pause();
