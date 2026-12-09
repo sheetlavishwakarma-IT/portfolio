@@ -4,305 +4,373 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sheetla Vishwakarma — Python Developer &amp; Web Builder</title>
+  <title>Sheetla Vishwakarma — Python &amp; Web Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261207b">
+  <link rel="stylesheet" href="style.css?v=20261209b">
 </head>
 
-<body class="locked">
-  <!-- ENTER GATE: click = site opens + song starts -->
-  <div class="gate" id="gate">
-    <div class="gate-aura"></div>
-    <p class="gate-top">SHEETLA VISHWAKARMA &bull; PORTFOLIO</p>
-    <h1 class="metal gate-title">ENTER</h1>
-    <p class="gate-sub">Not just a developer. <em>A problem solver.</em></p>
-    <button class="pill enter-btn" id="enterBtn" type="button">
-      <span>Tap to enter ↗</span>
-      <i class="btn-glow"></i>
-    </button>
-  </div>
-
-  <audio id="bgm" src="audio/bgm.mp3?v=20261207" loop preload="auto"></audio>
-  <button class="mute" id="mute" type="button" aria-label="Music on/off">🔊</button>
-
+<body>
   <div class="progress" id="progress"></div>
 
-  <!-- AMBIENT STUDIO LIGHTING BACKGROUND -->
-  <div class="site-ambient">
-    <div class="ambient-glow g1"></div>
-    <div class="ambient-glow g2"></div>
-    <div class="ambient-glow g3"></div>
-  </div>
-
+  <!-- NAVIGATION -->
   <header class="nav" id="navbar">
-    <a href="#home" class="logo">SHEETLA<span class="logo-accent">.</span></a>
+    <a href="#home" class="logo">sheetla<span class="logo-dot">.</span></a>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span>
     </button>
     <nav id="navMenu">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
+      <a href="#about" class="active">About</a>
+      <a href="#work">Work</a>
       <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <!-- HERO -->
+  <!-- 01 · HERO SECTION -->
   <section id="home" class="hero">
-    <h1 class="metal giant">PORTFOLIO</h1>
-
-    <div class="hero-stage" id="heroStage">
-      <div class="hero-halo" id="heroHalo"></div>
-      <div class="hero-ripple"></div>
-      <!-- PHOTO 1: images/hero.png (standing cutout portrait) -->
-      <div class="cutout hero-photo" id="heroPhoto" style="background-image:url('images/hero.png')"><span>Photo 1</span></div>
-      
-      <!-- Modern floating tags -->
-      <div class="hero-badge badge-left" id="badgeLeft">
-        <span class="badge-dot"></span>
-        <span>Python &amp; Logic</span>
-      </div>
-      <div class="hero-badge badge-right" id="badgeRight">
-        <span class="badge-spark">✦</span>
-        <span>Creative Developer</span>
-      </div>
-    </div>
-
-    <div class="hero-info">
-      <div class="hero-subhead">
-        <span class="origin-tag">DESIGN &bull; LOGIC &bull; CODE</span>
-      </div>
-      <p class="role">Python <em>Developer</em></p>
-      <p class="small">B.Tech IT Student &amp; Creative Web Builder</p>
-      <div class="hero-btns">
-        <a class="circle" href="#about" aria-label="Scroll to about">↙</a>
-        <a class="pill" href="#contact">Contact</a>
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="hero-marquee-track">
+        <div class="hero-strip-card"><img src="images/project-ai-chatbot.png" alt=""><span>AI College Chatbot</span></div>
+        <div class="hero-strip-card"><img src="images/project-desi-tekken.png" alt=""><span>Desi Tekken</span></div>
+        <div class="hero-strip-card"><img src="images/project-stock-tracker.png" alt=""><span>Stock Tracker</span></div>
+        <div class="hero-strip-card"><img src="images/project-basic-chatbot.png" alt=""><span>Rule-Based Bot</span></div>
+        <div class="hero-strip-card"><img src="images/codealpha-internship.png" alt=""><span>CodeAlpha Intern</span></div>
+        <div class="hero-strip-card"><img src="images/project-portfolio.png" alt=""><span>Portfolio</span></div>
+        <!-- seamless loop -->
+        <div class="hero-strip-card"><img src="images/project-ai-chatbot.png" alt=""><span>AI College Chatbot</span></div>
+        <div class="hero-strip-card"><img src="images/project-desi-tekken.png" alt=""><span>Desi Tekken</span></div>
+        <div class="hero-strip-card"><img src="images/project-stock-tracker.png" alt=""><span>Stock Tracker</span></div>
+        <div class="hero-strip-card"><img src="images/project-basic-chatbot.png" alt=""><span>Rule-Based Bot</span></div>
+        <div class="hero-strip-card"><img src="images/codealpha-internship.png" alt=""><span>CodeAlpha Intern</span></div>
+        <div class="hero-strip-card"><img src="images/project-portfolio.png" alt=""><span>Portfolio</span></div>
       </div>
     </div>
 
-    <p class="avail">● Available for opportunities</p>
-    <a class="selected" href="#projects">Selected work ↗</a>
+    <div class="hero-glow"></div>
+
+    <div class="hero-portrait-wrap">
+      <img src="images/hero.png" alt="Sheetla Vishwakarma" class="hero-portrait" id="heroPortrait">
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hero-left">
+        <p class="hero-kicker hero-anim" style="--d:0.05s">HI, I'M SHEETLA</p>
+        <h1 class="hero-title hero-anim" style="--d:0.16s">Python &amp;<br><em>Web Developer</em></h1>
+        <a href="#work" class="hero-cta hero-anim" style="--d:0.28s">
+          <span class="cta-arrow">→</span>
+          <span>See my work</span>
+        </a>
+      </div>
+      <p class="hero-tagline hero-anim" style="--d:0.36s"><em>Thoughtfully crafted websites<br>and Python tools that work.</em></p>
+    </div>
   </section>
 
-  <!-- INTRO -->
-  <section id="about" class="intro">
-    <h2 class="metal big">Intro</h2>
-    <div class="intro-grid">
-      <!-- PHOTO 2: images/about.jpg in a modern cool tech frame with holographic glare & scan beam -->
-      <div class="modern-frame rv" id="aboutFrame">
-        <div class="corner-marker tl">+</div>
-        <div class="corner-marker tr">+</div>
-        <div class="corner-marker bl">+</div>
-        <div class="corner-marker br">+</div>
-        <div class="frame-tag top-tag"><span class="pulse-dot"></span> XENON CORE TEAM</div>
-        <div class="cutout about-photo" style="background-image:url('images/about.jpg')"><span>Photo 2</span></div>
-        <div class="frame-tag btm-tag">Tech Fest &bull; Stage Moments</div>
-        <div class="hologram-glare" id="aboutGlare"></div>
-        <div class="scan-beam"></div>
-        <div class="frame-lens-flare"></div>
-      </div>
-
-      <div class="glass">
-        <div class="glass-eyebrow">
-          <span class="glass-pill">ABOUT ME</span>
-          <span class="glass-origin">✦ Available for work</span>
+  <!-- 02 · SCROLL-SCRUBBED BLUE ARCH METRICS REVEAL -->
+  <section id="impact" class="impact-scroll">
+    <div class="impact-sticky" id="impactSticky">
+      <div class="impact-blue-wash" id="impactBlueWash" aria-hidden="true"></div>
+      <div class="impact-grid">
+        <div class="stat-col left" id="statsLeft">
+          <div class="stat-card">
+            <div class="stat-num">B.Tech IT</div>
+            <div class="stat-label">GOEL INSTITUTE OF TECHNOLOGY &amp; MANAGEMENT, LUCKNOW</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">GITHUB REPOSITORIES BUILT &amp; DEPLOYED</div>
+          </div>
         </div>
-        <p>Hey, I'm <b>Sheetla</b>. I build modern web projects and Python applications, driven by a passion for solving problems and creating software people enjoy using.</p>
-        <p><b>Learning:</b> Python, HTML5, CSS3, JavaScript. Guided &amp; taught by Anjali Ma'am.</p>
-        <p><b>Education:</b> B.Tech IT at Goel Institute of Technology and Management.</p>
-        <p><b>Focus:</b> Clean code, responsive design, and intuitive user experiences.</p>
-        <div class="glass-action">
-          <a class="link" href="#projects">Explore my work ↗</a>
+
+        <div class="blue-arch" id="blueArch">
+          <span class="arch-eyebrow">• ABOUT ME</span>
+          <h2 class="arch-title">Code that<br><em>earns real</em><br>results</h2>
+          <p class="arch-copy">Every interface and Python script is built with clarity, clean logic, and a problem-solver's mindset.</p>
+          <div class="arch-sign">Sheetla</div>
+        </div>
+
+        <div class="stat-col right" id="statsRight">
+          <div class="stat-card">
+            <div class="stat-num">2 mos</div>
+            <div class="stat-label">CODEALPHA PYTHON PROGRAMMING INTERNSHIP</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">LIVE &amp; OPEN-SOURCE ON GITHUB</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="marquee">
-    <div class="track">
-      <span>Python</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Git</span><span>VS Code</span><span>Flask</span><span>SQL</span><span>Web Design</span><span>CodeAlpha</span>
-      <span>Python</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Git</span><span>VS Code</span><span>Flask</span><span>SQL</span><span>Web Design</span><span>CodeAlpha</span>
+  <!-- 03 · SCROLL-EXPANDING CREAM ARCH PORTAL -> EDITORIAL ABOUT -->
+  <section id="about" class="about-scroll">
+    <div class="about-sticky">
+      <div class="about-portal" id="aboutPortal">
+        <div class="about-container">
+          <div class="about-arch-col">
+            <div class="about-arch-frame">
+              <div class="about-arch-sky"></div>
+              <img src="images/hero.png" alt="Sheetla Vishwakarma portrait" class="about-arch-img">
+            </div>
+          </div>
+
+          <div class="about-text-col">
+            <span class="light-eyebrow">• ABOUT ME</span>
+            <h2 class="about-lead">
+              I'm Sheetla, a Python &amp; web developer turning ideas into <em>calm, useful</em> products, from the backend logic to the last pixel.
+            </h2>
+            <p class="about-body">
+              Currently pursuing B.Tech in Information Technology at Goel Institute of Technology and Management, Lucknow. Learned Python, HTML, CSS, and JavaScript under the guidance of Anjali Ma'am, and completed a 2-month Python Programming Internship at CodeAlpha while serving on the Xenon Core Team.
+            </p>
+
+            <div class="about-meta-grid">
+              <div>
+                <span class="meta-k">ROLE</span>
+                <span class="meta-v">Python &amp; Web Dev</span>
+              </div>
+              <div>
+                <span class="meta-k">INTERNSHIP</span>
+                <span class="meta-v">CodeAlpha (Aug–Sep '26)</span>
+              </div>
+              <div>
+                <span class="meta-k">EDUCATION</span>
+                <span class="meta-v">B.Tech IT, GITM</span>
+              </div>
+              <div>
+                <span class="meta-k">CORE TEAM</span>
+                <span class="meta-v">Xenon Tech Fest</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <!-- STATEMENT -->
-  <section class="statement">
-    <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
-    <div class="float-card f1">AI College Chatbot</div>
-    <div class="float-card f2">Desi Tekken</div>
-    <div class="float-card f3">Python Projects</div>
-    <h2 class="white giant2">DEVELOPER.</h2>
-    <p>Interfaces, logic, and craft — built with modern web technologies.</p>
   </section>
 
-  <!-- SERVICES -->
-  <section id="services" class="services">
-    <div class="section-tag">CAPABILITIES</div>
-    <h2 class="metal big">WHAT I<br>CAN DO</h2>
-    <ul class="rows">
-      <li><span>01</span><b>Python Programming</b><i>↘</i></li>
-      <li><span>02</span><b>Website Development</b><i>↘</i></li>
-      <li><span>03</span><b>Frontend Design</b><i>↘</i></li>
-      <li><span>04</span><b>Automation &amp; Scripts</b><i>↘</i></li>
-      <li><span>05</span><b>Data Handling &amp; CSV</b><i>↘</i></li>
-      <li><span>06</span><b>Tools &amp; Git Workflow</b><i>↘</i></li>
-    </ul>
+  <!-- 04 · SELECTED WORK — STICKY SCROLL-SCRUBBED 3D CURVED COVERFLOW -->
+  <section id="work" class="work-scroll">
+    <div class="work-stage">
+      <div class="work-top">
+        <span class="work-kicker">✦ SELECTED WORK · SCROLL OR CLICK</span>
+        <span class="work-counter"><b id="wfIndex">01</b> / 05</span>
+      </div>
+
+      <div class="coverflow-viewport">
+        <div class="coverflow-intro" id="coverflowIntro">
+          <span>Things I've built</span>
+        </div>
+        <div class="coverflow-track" id="coverflowTrack">
+          <!-- Populated & rotated continuously by script.js -->
+        </div>
+        <button class="cf-nav prev" id="cfPrev" type="button" aria-label="Previous project">←</button>
+        <button class="cf-nav next" id="cfNext" type="button" aria-label="Next project">→</button>
+      </div>
+
+      <div class="work-bottom">
+        <div class="wb-left">
+          <span class="wb-cat" id="wfCat">NLP &amp; FULL-STACK</span>
+          <h3 class="wb-title" id="wfTitle">AI College Chatbot</h3>
+        </div>
+        <p class="wb-desc" id="wfDesc">Full-stack NLP college assistant for GITM Lucknow built with Flask, scikit-learn (TF-IDF &amp; Cosine Similarity), and SQLite.</p>
+        <div class="wb-actions" id="wfActions">
+          <a class="wb-btn primary" id="wfGithub" href="https://github.com/sheetlavishwakarma-IT/Ai-chatbot" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="wb-btn ghost" id="wfLive" href="https://sheetlavishwakarma-it.github.io/Ai-chatbot/" target="_blank" rel="noopener">Live Demo ↗</a>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects" class="projects">
-    <div class="section-tag">PORTFOLIO</div>
-    <h2 class="white big">SELECTED WORK.</h2>
+  <!-- 05 · CORE PROJECTS — STICKY SCROLL-DRIVEN SPLIT-SCREEN -->
+  <section id="projects" class="split-scroll">
+    <div class="split-projects">
+      <div class="split-left">
+        <div class="split-head">
+          <span class="light-eyebrow">✦ CORE PROJECTS</span>
+          <span class="split-num" id="spNum">01 · NLP &amp; FULL-STACK</span>
+        </div>
 
-    <article class="proj">
-      <div class="shot-wrapper">
-        <div class="shot" style="background-image:url('images/project-ai-chatbot.png')"><span>AI College Chatbot image</span></div>
-      </div>
-      <div class="txt">
-        <span class="proj-badge">NLP &amp; FULL-STACK</span>
-        <h3 class="white">AI COLLEGE CHATBOT</h3>
-        <div class="tech-tags"><span>Python</span><span>Flask</span><span>scikit-learn</span><span>SQLite</span></div>
-        <p>A full-stack NLP college assistant for GITM Lucknow built with Flask, scikit-learn (TF-IDF &amp; Cosine Similarity), and SQLite, featuring voice input and theme switching.</p>
-        <div class="proj-links">
-          <a class="lime" href="https://github.com/sheetlavishwakarma-IT/Ai-chatbot" target="_blank" rel="noopener">View on GitHub ↗</a>
-          <a class="ghost" href="https://sheetlavishwakarma-it.github.io/Ai-chatbot/" target="_blank" rel="noopener">Live Demo ↗</a>
+        <div class="split-content" id="spContent">
+          <h2 class="split-title" id="spTitle">AI College Chatbot</h2>
+          <p class="split-tagline" id="spTagline">Natural-language campus assistant for GITM Lucknow.</p>
+
+          <div class="split-block">
+            <span class="split-label">THE PROBLEM &amp; SOLUTION</span>
+            <p class="split-problem" id="spProblem">
+              Students ask the same admission, fee, hostel, and placement questions in dozens of ways. Built a TF-IDF + Cosine Similarity NLP pipeline backed by Flask and SQLite with voice input and an admin FAQ dashboard.
+            </p>
+          </div>
+
+          <div class="split-pills" id="spPills">
+            <span>Python</span><span>Flask</span><span>scikit-learn</span><span>SQLite</span>
+          </div>
+
+          <div class="split-links" id="spLinks">
+            <a class="split-link-btn" id="spGithub" href="https://github.com/sheetlavishwakarma-IT/Ai-chatbot" target="_blank" rel="noopener">View on GitHub ↗</a>
+            <a class="split-link-btn outline" id="spLive" href="https://sheetlavishwakarma-it.github.io/Ai-chatbot/" target="_blank" rel="noopener">Live Demo ↗</a>
+          </div>
+        </div>
+
+        <div class="split-tabs" id="spTabs">
+          <button type="button" class="active" data-idx="0">01 AI Chatbot</button>
+          <button type="button" data-idx="1">02 Desi Tekken</button>
+          <button type="button" data-idx="2">03 Stock Tracker</button>
+          <button type="button" data-idx="3">04 Basic Bot</button>
+          <button type="button" data-idx="4">05 Portfolio</button>
         </div>
       </div>
-    </article>
 
-    <article class="proj rev">
-      <div class="shot-wrapper">
-        <div class="shot" style="background-image:url('images/project-desi-tekken.png')"><span>Desi Tekken image</span></div>
-      </div>
-      <div class="txt">
-        <span class="proj-badge">2D ARCADE GAME</span>
-        <h3 class="white">DESI TEKKEN</h3>
-        <div class="tech-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Canvas</span></div>
-        <p>A Tekken-style 2D arcade fighting game built in pure HTML, CSS, and JavaScript, featuring custom fighters, attack combos, sound effects, and mobile controls.</p>
-        <div class="proj-links">
-          <a class="lime" href="https://github.com/sheetlavishwakarma-IT/desi-tekken" target="_blank" rel="noopener">View on GitHub ↗</a>
-          <a class="ghost" href="https://sheetlavishwakarma-it.github.io/desi-tekken/" target="_blank" rel="noopener">Play Live ↗</a>
+      <div class="split-right">
+        <div class="split-preview-frame" id="spFrame">
+          <img id="spImg" src="images/project-ai-chatbot.png" alt="Selected project preview">
         </div>
       </div>
-    </article>
-
-    <article class="proj">
-      <div class="shot-wrapper">
-        <div class="shot" style="background-image:url('images/project-basic-chatbot.png')"><span>Rule-Based Chatbot image</span></div>
-      </div>
-      <div class="txt">
-        <span class="proj-badge">PYTHON INTERNSHIP</span>
-        <h3 class="white">RULE-BASED CHATBOT</h3>
-        <div class="tech-tags"><span>Python 3</span><span>Rule Engine</span><span>CLI</span></div>
-        <p>A Python chatbot developed during my CodeAlpha internship. Handles conversational flows, greetings, time queries, and jokes using clean rule patterns and modular functions.</p>
-        <div class="proj-links">
-          <a class="lime" href="https://github.com/sheetlavishwakarma-IT/CodeAlpha_BasicChatbot" target="_blank" rel="noopener">View on GitHub ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="proj rev">
-      <div class="shot-wrapper">
-        <div class="shot" style="background-image:url('images/project-stock-tracker.png')"><span>Stock Portfolio Tracker image</span></div>
-      </div>
-      <div class="txt">
-        <span class="proj-badge">FINANCE &amp; DATA</span>
-        <h3 class="white">STOCK PORTFOLIO TRACKER</h3>
-        <div class="tech-tags"><span>Python 3</span><span>CSV / TXT Export</span><span>Finance</span></div>
-        <p>A Python investment tool built during my CodeAlpha internship. Computes real-time portfolio valuations from stock quantities and exports clear summaries to TXT or CSV formats.</p>
-        <div class="proj-links">
-          <a class="lime" href="https://github.com/sheetlavishwakarma-IT/CodeAlpha_StockPortfolioTracker" target="_blank" rel="noopener">View on GitHub ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="shot-wrapper">
-        <div class="shot" style="background-image:url('images/project-portfolio.png')"><span>Developer Portfolio image</span></div>
-      </div>
-      <div class="txt">
-        <span class="proj-badge">WEB DESIGN</span>
-        <h3 class="white">DEVELOPER PORTFOLIO</h3>
-        <div class="tech-tags"><span>HTML5</span><span>CSS3</span><span>Vanilla JS</span></div>
-        <p>My personal dark-themed portfolio website built with HTML, CSS, and vanilla JavaScript, featuring studio lighting, holographic frames, audio gate, and scroll animations.</p>
-        <div class="proj-links">
-          <a class="lime" href="https://github.com/sheetlavishwakarma-IT/portfolio" target="_blank" rel="noopener">View on GitHub ↗</a>
-          <a class="ghost" href="https://sheetlavishwakarma-it.github.io/portfolio/" target="_blank" rel="noopener">Live Site ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <p class="more">More of my work is on <a href="https://github.com/sheetlavishwakarma-IT" target="_blank" rel="noopener">GitHub ↗</a> — open it to explore repositories &amp; experiments.</p>
+    </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience" class="exp">
-    <div class="section-tag">EXPERIENCE &amp; CREDENTIAL</div>
-    <h2 class="metal big">JOURNEY</h2>
-
-    <article class="intern-card">
-      <div class="shot-wrapper">
-        <div class="shot" style="background-image:url('images/codealpha-internship.png')"><span>CodeAlpha Certificate image</span></div>
-      </div>
-      <div class="txt">
-        <span class="proj-badge">INTERNSHIP &bull; AUG – SEP 2026</span>
-        <h3 class="white">CODEALPHA PYTHON INTERN</h3>
-        <div class="intern-meta">
-          <span>Hybrid · Lucknow, India</span>
-          <span>Credential ID: CA/DF1/242408</span>
-          <span>Python &amp; Software Infrastructure</span>
-        </div>
-        <p>Completed a 2-month Python Programming Internship at CodeAlpha, building rule-based conversational systems and investment tracking tools with TXT/CSV export.</p>
-        <div class="proj-links">
-          <a class="lime" href="https://www.linkedin.com/in/sheetla-vishwakarma-94a1623a1/overlay/Certifications/275734467/treasury/?profileId=ACoAAGJx1MoB3qrWXmL6KPDAEMJOFQQ6y4D_0lQ" target="_blank" rel="noopener">View Certificate ↗</a>
-          <a class="ghost" href="https://www.linkedin.com/in/sheetla-vishwakarma-94a1623a1/" target="_blank" rel="noopener">LinkedIn Profile ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <div class="item">
-      <time>2026</time>
+  <!-- 06 · SKILLS — INTERACTIVE PHYSICS BUBBLE STAGE WITH RISING WAVE -->
+  <section id="skills" class="skills-stage">
+    <div class="skills-head">
       <div>
-        <h3>Built AI College Assistant &amp; Desi Tekken</h3>
-        <p>Developed an NLP campus chatbot in Python &amp; Flask and launched a 2D JavaScript fighting game.</p>
+        <span class="light-eyebrow">• SKILLS</span>
+        <h2 class="skills-title">The stack, <em>in your hands</em></h2>
       </div>
-      <i>↗</i>
+      <div class="skills-legend">
+        <span><i class="dot dark"></i> Core &amp; Backend</span>
+        <span><i class="dot blue"></i> Frontend &amp; UI</span>
+        <span><i class="dot sand"></i> Tools &amp; Workflow</span>
+        <button type="button" class="reset-pills" id="resetBubbles">↻ Drop again</button>
+      </div>
     </div>
-    <div class="item">
-      <time>2026</time>
-      <div>
-        <h3>Crafted Personal Portfolio</h3>
-        <p>Engineered an aesthetic dark-mode portfolio with sleek modern interactive web design and micro-interactions.</p>
-      </div>
-      <i>↗</i>
-    </div>
-    <div class="item">
-      <time>Aug–Sep 2026</time>
-      <div>
-        <h3>CodeAlpha Python Programming Internship</h3>
-        <p>Completed Hybrid Python internship (Credential ID: CA/DF1/242408), delivering Basic Chatbot &amp; Stock Portfolio Tracker.</p>
-      </div>
-      <i>↗</i>
+
+    <div class="physics-box" id="physicsBox">
+      <div class="physics-wave" id="physicsWave" aria-hidden="true"></div>
+      <!-- Interactive physics skill bubbles injected by script.js -->
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- 07 · JOURNEY & INTERNSHIP — ROTATING ORBITAL DIAL + CODEALPHA CERTIFICATE -->
+  <section id="journey" class="journey-stage">
+    <div class="journey-grid">
+      <div class="dial-col rv">
+        <div class="orbital-dial" id="orbitalDial">
+          <div class="orbital-ring"></div>
+          <div class="orbital-arm" id="orbitalArm"><i class="arm-dot"></i></div>
+          <div class="orbital-center">
+            <span class="dial-kicker">MILESTONE</span>
+            <div class="dial-year" id="dialYear">2026</div>
+            <div class="dial-step" id="dialStep">01 / 04</div>
+          </div>
+          <!-- Orbit nodes injected by script.js -->
+        </div>
+        <div class="dial-controls">
+          <button type="button" id="dialPrev" aria-label="Previous milestone">‹</button>
+          <button type="button" id="dialNext" aria-label="Next milestone">›</button>
+        </div>
+      </div>
+
+      <div class="journey-col rv">
+        <span class="light-eyebrow">• JOURNEY</span>
+        <h2 class="journey-heading">Education and <em>experience</em></h2>
+
+        <div class="journey-card" id="journeyCard">
+          <div class="jc-meta" id="jcMeta">CODEALPHA · AUG – SEP 2026 · HYBRID (LUCKNOW)</div>
+          <h3 class="jc-title" id="jcTitle">Python Programming Intern</h3>
+          <p class="jc-desc" id="jcDesc">
+            Completed a 2-month Python Programming Internship at CodeAlpha (Credential ID: CA/DF1/242408), building a Rule-Based Chatbot and a Stock Portfolio Tracker with TXT/CSV export.
+          </p>
+          <div class="jc-cert" id="jcCertWrap">
+            <img src="images/codealpha-internship.png" alt="CodeAlpha Certificate of Completion" class="jc-cert-img">
+            <div class="jc-cert-actions">
+              <a class="jc-btn primary" href="https://www.linkedin.com/in/sheetla-vishwakarma-94a1623a1/overlay/Certifications/275734467/treasury/?profileId=ACoAAGJx1MoB3qrWXmL6KPDAEMJOFQQ6y4D_0lQ" target="_blank" rel="noopener">View Certificate ↗</a>
+              <a class="jc-btn" href="https://www.linkedin.com/in/sheetla-vishwakarma-94a1623a1/" target="_blank" rel="noopener">LinkedIn Profile ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · THE NUMBERS, AND THE PROOF -->
+  <section id="proof" class="proof-stage">
+    <div class="proof-inner">
+      <div class="proof-top">
+        <div class="proof-tabs" id="proofTabs">
+          <button type="button" class="active" data-filter="all">• ALL PROOF (6)</button>
+          <button type="button" data-filter="cert">• INTERNSHIP &amp; CERT</button>
+          <button type="button" data-filter="web">• LIVE WEB APPS</button>
+          <button type="button" data-filter="python">• PYTHON TOOLS</button>
+        </div>
+        <h2 class="proof-title">The numbers, <em>and the proof</em></h2>
+      </div>
+
+      <div class="proof-grid">
+        <div class="proof-left">
+          <div class="proof-big-num" id="proofCount">6</div>
+          <div class="proof-sub-label" id="proofSubLabel">verified projects &amp; credentials</div>
+          <div class="proof-bar"><i id="proofBarFill"></i></div>
+          <p class="proof-note">Click any item to inspect its repository, live deployment, or LinkedIn credential.</p>
+        </div>
+
+        <ul class="proof-list" id="proofList">
+          <li data-cat="cert">
+            <a href="https://www.linkedin.com/in/sheetla-vishwakarma-94a1623a1/overlay/Certifications/275734467/treasury/?profileId=ACoAAGJx1MoB3qrWXmL6KPDAEMJOFQQ6y4D_0lQ" target="_blank" rel="noopener">
+              <span>CodeAlpha — Python Programming Internship Certificate (ID: CA/DF1/242408)</span>
+              <i>↗</i>
+            </a>
+          </li>
+          <li data-cat="web">
+            <a href="https://sheetlavishwakarma-it.github.io/Ai-chatbot/" target="_blank" rel="noopener">
+              <span>AI College Assistant — NLP Chatbot (Flask, scikit-learn, SQLite)</span>
+              <i>↗</i>
+            </a>
+          </li>
+          <li data-cat="web">
+            <a href="https://sheetlavishwakarma-it.github.io/desi-tekken/" target="_blank" rel="noopener">
+              <span>Desi Tekken — 2D Arcade Fighting Game (HTML5, CSS3, JavaScript)</span>
+              <i>↗</i>
+            </a>
+          </li>
+          <li data-cat="python">
+            <a href="https://github.com/sheetlavishwakarma-IT/CodeAlpha_BasicChatbot" target="_blank" rel="noopener">
+              <span>Rule-Based Chatbot — CodeAlpha Python Internship Task</span>
+              <i>↗</i>
+            </a>
+          </li>
+          <li data-cat="python">
+            <a href="https://github.com/sheetlavishwakarma-IT/CodeAlpha_StockPortfolioTracker" target="_blank" rel="noopener">
+              <span>Stock Portfolio Tracker — Python Investment Tool with CSV/TXT Export</span>
+              <i>↗</i>
+            </a>
+          </li>
+          <li data-cat="web">
+            <a href="https://github.com/sheetlavishwakarma-IT/portfolio" target="_blank" rel="noopener">
+              <span>Personal Portfolio Website — Open-Source Repository</span>
+              <i>↗</i>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FOOTER WITH PRE-DRAFTED EMAIL -->
   <footer id="contact" class="contact">
     <div class="contact-box rv">
       <div class="contact-head">
         <div>
-          <div class="section-tag">GET IN TOUCH</div>
-          <h3 class="white contact-title">Ready to collaborate?</h3>
+          <span class="proof-eyebrow">• GET IN TOUCH</span>
+          <h3 class="contact-title">Ready to <em>collaborate?</em></h3>
           <p class="contact-sub">A message is already drafted for you — customize if needed and send directly.</p>
         </div>
         <span class="contact-email-pill">sheetlavishwakarma09@gmail.com</span>
       </div>
+
       <div class="contact-form">
         <label class="field">
           <span>Subject</span>
@@ -310,7 +378,7 @@
         </label>
         <label class="field">
           <span>Drafted Message</span>
-          <textarea id="mailBody" rows="8">Hi Sheetla,
+          <textarea id="mailBody" rows="7">Hi Sheetla,
 
 I came across your portfolio and would love to connect regarding a project / opportunity.
 
@@ -320,33 +388,34 @@ Details:
 
 Best regards,</textarea>
         </label>
-        <div class="proj-links">
-          <a class="lime" id="sendGmailBtn" href="https://mail.google.com/mail/?view=cm&fs=1&to=sheetlavishwakarma09@gmail.com&su=Opportunity%20%2F%20Project%20Inquiry%20for%20Sheetla%20Vishwakarma&body=Hi%20Sheetla%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20regarding%20a%20project%20%2F%20opportunity.%0A%0AName%3A%20%0ACompany%20%2F%20Role%3A%20%0ADetails%3A%20%0A%0ABest%20regards%2C" target="_blank" rel="noopener">Send via Gmail ↗</a>
-          <a class="ghost" id="sendMailtoBtn" href="mailto:sheetlavishwakarma09@gmail.com?subject=Opportunity%20%2F%20Project%20Inquiry%20for%20Sheetla%20Vishwakarma&body=Hi%20Sheetla%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20regarding%20a%20project%20%2F%20opportunity.%0A%0AName%3A%20%0ACompany%20%2F%20Role%3A%20%0ADetails%3A%20%0A%0ABest%20regards%2C">Open Mail App ↗</a>
-          <button class="ghost copy-btn" id="copyDraftBtn" type="button">Copy Draft</button>
+        <div class="contact-actions">
+          <a class="wb-btn primary" id="sendGmailBtn" href="https://mail.google.com/mail/?view=cm&fs=1&to=sheetlavishwakarma09@gmail.com&su=Opportunity%20%2F%20Project%20Inquiry%20for%20Sheetla%20Vishwakarma&body=Hi%20Sheetla%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20regarding%20a%20project%20%2F%20opportunity.%0A%0AName%3A%20%0ACompany%20%2F%20Role%3A%20%0ADetails%3A%20%0A%0ABest%20regards%2C" target="_blank" rel="noopener">Send via Gmail ↗</a>
+          <a class="wb-btn ghost" id="sendMailtoBtn" href="mailto:sheetlavishwakarma09@gmail.com?subject=Opportunity%20%2F%20Project%20Inquiry%20for%20Sheetla%20Vishwakarma&body=Hi%20Sheetla%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20regarding%20a%20project%20%2F%20opportunity.%0A%0AName%3A%20%0ACompany%20%2F%20Role%3A%20%0ADetails%3A%20%0A%0ABest%20regards%2C">Open Mail App ↗</a>
+          <button class="wb-btn ghost copy-btn" id="copyDraftBtn" type="button">Copy Draft</button>
         </div>
       </div>
     </div>
 
-    <div class="links">
+    <div class="footer-links">
       <a href="https://github.com/sheetlavishwakarma-IT" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="mailto:sheetlavishwakarma09@gmail.com?subject=Opportunity%20%2F%20Project%20Inquiry%20for%20Sheetla%20Vishwakarma&body=Hi%20Sheetla%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect%20regarding%20a%20project%20%2F%20opportunity.%0A%0AName%3A%20%0ACompany%20%2F%20Role%3A%20%0ADetails%3A%20%0A%0ABest%20regards%2C">Gmail ↗</a>
       <a href="https://www.linkedin.com/in/sheetla-vishwakarma-94a1623a1/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
-    <h2 class="bigname" id="bigName" aria-label="SHEETLA VISHWAKARMA">
-      <span class="name-row">
-        <span class="char" style="--i:0">S</span><span class="char" style="--i:1">H</span><span class="char" style="--i:2">E</span><span class="char" style="--i:3">E</span><span class="char" style="--i:4">T</span><span class="char" style="--i:5">L</span><span class="char" style="--i:6">A</span>
-      </span>
-      <span class="name-break"></span>
-      <span class="name-row">
-        <span class="char" style="--i:7">V</span><span class="char" style="--i:8">I</span><span class="char" style="--i:9">S</span><span class="char" style="--i:10">H</span><span class="char" style="--i:11">W</span><span class="char" style="--i:12">A</span><span class="char" style="--i:13">K</span><span class="char" style="--i:14">A</span><span class="char" style="--i:15">R</span><span class="char" style="--i:16">M</span><span class="char" style="--i:17">A</span>
-      </span>
-    </h2>
-    <p class="copy">© 2026 Sheetla Vishwakarma. All rights reserved.</p>
+
+    <div class="footer-bottom">
+      <div class="footer-wordmark">sheetla vishwakarma.</div>
+      <p class="copy">© 2026 Sheetla Vishwakarma · B.Tech IT · Lucknow, India</p>
+    </div>
   </footer>
 
-  <a class="chat" href="#contact"><i></i>Say hello</a>
-  <script src="script.js?v=20261207b"></script>
+  <!-- FLOATING AUDIO TOGGLE (OPTIONAL CHILL WAVE BGM) -->
+  <audio id="bgm" src="audio/bgm.mp3?v=20261209" loop preload="none"></audio>
+  <button class="audio-pill" id="audioToggle" type="button" aria-label="Toggle background music">
+    <span class="eq"><i></i><i></i><i></i></span>
+    <span id="audioLabel">Play BGM</span>
+  </button>
+
+  <script src="script.js?v=20261209b"></script>
 </body>
 
 </html>

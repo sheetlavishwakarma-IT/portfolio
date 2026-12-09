@@ -1,24 +1,24 @@
 # Portfolio — Sheetla Vishwakarma
 
-A personal portfolio website built with plain HTML, CSS and JavaScript. It has a dark theme with a lime accent, an "Enter" gate with background music, and smooth scroll animations.
+A modern interactive developer portfolio built with vanilla HTML, CSS, and JavaScript. Designed with a deep midnight-navy and warm cream editorial palette, scroll-choreographed transitions, a 3D curved project coverflow, interactive physics-based skill bubbles, an orbital CodeAlpha internship timeline, and a pre-drafted email contact box.
 
 **Live site:** https://sheetlavishwakarma-it.github.io/portfolio/
 
-## Features
+## Highlights
 
-- Enter gate that opens the site and starts the intro song (with a mute button)
-- Scroll progress bar and active navigation highlight
-- Scroll-reveal animations, cursor glow and floating cards
-- Sections: Home, Intro, Services, Selected Work, Journey, Contact
-- Responsive layout for phones and desktops
-- Respects `prefers-reduced-motion` for accessibility
+- **Hero & Project Strip:** Cutout portrait over a continuously scrolling project strip with optional `Chill Wave` background music toggle
+- **Scroll-Scrubbed Portals:** Blue arch metrics reveal and expanding cream editorial About portal
+- **3D Curved Coverflow & Split-Screen Viewer:** Showcases all 5 GitHub repositories (`Ai-chatbot`, `desi-tekken`, `CodeAlpha_StockPortfolioTracker`, `CodeAlpha_BasicChatbot`, `portfolio`)
+- **Interactive Physics Skills:** Draggable, colliding skill bubbles resting on a rising curved wave
+- **Orbital Journey & Proof:** Interactive circular milestone dial featuring the CodeAlpha Python Programming Internship (`Credential ID: CA/DF1/242408`) and filterable credential list
+- **Pre-Drafted Contact Box:** Ready-to-send `Send via Gmail`, `Open Mail App`, and `Copy Draft` actions
 
 ## Tech Stack
 
 - HTML5
-- CSS3
-- Vanilla JavaScript
-- Google Fonts (Archivo, Instrument Serif)
+- CSS3 (Sticky scroll stages, 3D perspective, responsive layout)
+- Vanilla JavaScript (Scroll choreography, 2D circle physics, orbital dial)
+- Google Fonts (Cormorant Garamond, Plus Jakarta Sans)
 
 ## Project Structure
 
@@ -40,23 +40,13 @@ portfolio/
     └── bgm.mp3
 ```
 
-## Run Locally
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/sheetlavishwakarma-IT/portfolio.git
-   ```
-2. Open the folder and double-click `index.html`.
-
-No build tools or installation needed.
-
 ## Projects Featured
 
 - **AI College Chatbot** — full-stack NLP college assistant built with Flask, scikit-learn, and SQLite. [GitHub](https://github.com/sheetlavishwakarma-IT/Ai-chatbot) | [Live Demo](https://sheetlavishwakarma-it.github.io/Ai-chatbot/)
 - **Desi Tekken** — Tekken-style 2D fighting game in HTML, CSS, and JavaScript. [GitHub](https://github.com/sheetlavishwakarma-IT/desi-tekken) | [Play Live](https://sheetlavishwakarma-it.github.io/desi-tekken/)
-- **Rule-Based Chatbot** — Python rule-based chatbot built during the CodeAlpha internship. [GitHub](https://github.com/sheetlavishwakarma-IT/CodeAlpha_BasicChatbot)
 - **Stock Portfolio Tracker** — Python investment tracker with TXT/CSV export. [GitHub](https://github.com/sheetlavishwakarma-IT/CodeAlpha_StockPortfolioTracker)
-- **Developer Portfolio** — personal portfolio website with dark theme and lime accents. [GitHub](https://github.com/sheetlavishwakarma-IT/portfolio) | [Live Site](https://sheetlavishwakarma-it.github.io/portfolio/)
+- **Rule-Based Chatbot** — Python rule-based chatbot built during the CodeAlpha internship. [GitHub](https://github.com/sheetlavishwakarma-IT/CodeAlpha_BasicChatbot)
+- **Developer Portfolio** — personal portfolio website built from scratch. [GitHub](https://github.com/sheetlavishwakarma-IT/portfolio) | [Live Site](https://sheetlavishwakarma-it.github.io/portfolio/)
 
 ## Internship
 

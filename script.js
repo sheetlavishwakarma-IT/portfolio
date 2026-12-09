@@ -1,81 +1,207 @@
-// ===== SCROLL PROGRESS BAR =====
-const bar = document.getElementById('progress');
-window.addEventListener('scroll', () => {
-  const h = document.documentElement;
-  const progress = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-  if (bar) bar.style.width = progress + '%';
-}, { passive: true });
+// ===== PORTFOLIO DATA (SHEETLA VISHWAKARMA) =====
+const PROJECTS = [
+  {
+    num: '01',
+    cat: 'NLP & FULL-STACK',
+    title: 'AI College Chatbot',
+    tagline: 'Natural-language campus assistant for GITM Lucknow.',
+    problem:
+      'Students ask the same admission, fee, hostel, and placement questions in dozens of ways. Built a TF-IDF + Cosine Similarity NLP pipeline backed by Flask and SQLite with voice input and an admin FAQ dashboard.',
+    desc: 'Full-stack NLP college assistant for GITM Lucknow built with Flask, scikit-learn (TF-IDF & Cosine Similarity), and SQLite.',
+    img: 'images/project-ai-chatbot.png',
+    pills: ['Python', 'Flask', 'scikit-learn', 'SQLite'],
+    github: 'https://github.com/sheetlavishwakarma-IT/Ai-chatbot',
+    live: 'https://sheetlavishwakarma-it.github.io/Ai-chatbot/',
+    liveLabel: 'Live Demo ↗',
+  },
+  {
+    num: '02',
+    cat: '2D ARCADE GAME',
+    title: 'Desi Tekken',
+    tagline: 'Zero-dependency Tekken-style 2D fighting game in the browser.',
+    problem:
+      'Wanted a responsive, arcade-grade 2D fighter running smoothly on both desktop keyboards and mobile touchscreens without external game engines. Engineered custom fighter sprites, hitboxes, combos, and sound effects.',
+    desc: 'Tekken-style 2D arcade fighting game built in pure HTML, CSS, and JavaScript with custom fighters, combos, and mobile controls.',
+    img: 'images/project-desi-tekken.png',
+    pills: ['HTML5', 'CSS3', 'JavaScript', 'Canvas'],
+    github: 'https://github.com/sheetlavishwakarma-IT/desi-tekken',
+    live: 'https://sheetlavishwakarma-it.github.io/desi-tekken/',
+    liveLabel: 'Play Live ↗',
+  },
+  {
+    num: '03',
+    cat: 'FINANCE & DATA',
+    title: 'Stock Portfolio Tracker',
+    tagline: 'Automated investment valuation & CSV/TXT summary exporter.',
+    problem:
+      'Built during my CodeAlpha Python internship to eliminate manual investment math. Looks up stock prices from a structured dictionary, computes per-holding and total valuations, and exports formatted TXT or CSV reports.',
+    desc: 'Python investment tool built during the CodeAlpha internship that calculates total portfolio value and exports TXT/CSV reports.',
+    img: 'images/project-stock-tracker.png',
+    pills: ['Python 3', 'CSV / TXT Export', 'Finance'],
+    github: 'https://github.com/sheetlavishwakarma-IT/CodeAlpha_StockPortfolioTracker',
+    live: '',
+    liveLabel: '',
+  },
+  {
+    num: '04',
+    cat: 'PYTHON INTERNSHIP',
+    title: 'Rule-Based Chatbot',
+    tagline: 'Modular Python conversational assistant with pattern matching.',
+    problem:
+      'Designed during my CodeAlpha internship to practice clean control flow, modular functions, and interactive CLI loops. Responds dynamically to greetings, time/date queries, help prompts, and jokes.',
+    desc: 'Python chatbot built during my CodeAlpha internship handling greetings, time, date, and jokes via clean rule matching.',
+    img: 'images/project-basic-chatbot.png',
+    pills: ['Python 3', 'Rule Engine', 'CLI'],
+    github: 'https://github.com/sheetlavishwakarma-IT/CodeAlpha_BasicChatbot',
+    live: '',
+    liveLabel: '',
+  },
+  {
+    num: '05',
+    cat: 'WEB DESIGN',
+    title: 'Developer Portfolio',
+    tagline: 'Editorial, interactive personal showcase built from scratch.',
+    problem:
+      'Crafted without heavy frontend frameworks to showcase projects, verified CodeAlpha credentials, physics-based skills, and pre-drafted contact workflows in one fast static site.',
+    desc: 'Personal developer portfolio built with vanilla HTML, CSS, and JavaScript featuring interactive galleries and verified credentials.',
+    img: 'images/project-portfolio.png',
+    pills: ['HTML5', 'CSS3', 'Vanilla JS'],
+    github: 'https://github.com/sheetlavishwakarma-IT/portfolio',
+    live: 'https://sheetlavishwakarma-it.github.io/portfolio/',
+    liveLabel: 'Live Site ↗',
+  },
+];
 
-// ===== MOBILE NAV DRAWER =====
+const SKILLS = [
+  { label: 'Python', size: 108, tone: 'dark' },
+  { label: 'Flask', size: 88, tone: 'dark' },
+  { label: 'SQLite', size: 88, tone: 'dark' },
+  { label: 'scikit-learn', size: 100, tone: 'dark' },
+  { label: 'SQL', size: 80, tone: 'dark' },
+  { label: 'OOP', size: 78, tone: 'dark' },
+  { label: 'JavaScript', size: 104, tone: 'blue' },
+  { label: 'HTML5', size: 88, tone: 'blue' },
+  { label: 'CSS3', size: 86, tone: 'blue' },
+  { label: 'Canvas API', size: 96, tone: 'blue' },
+  { label: 'DOM API', size: 86, tone: 'blue' },
+  { label: 'Responsive UI', size: 102, tone: 'blue' },
+  { label: 'Git', size: 78, tone: 'sand' },
+  { label: 'GitHub', size: 86, tone: 'sand' },
+  { label: 'VS Code', size: 86, tone: 'sand' },
+  { label: 'CSV / TXT', size: 88, tone: 'sand' },
+  { label: 'NLP / TF-IDF', size: 98, tone: 'sand' },
+  { label: 'CLI Tools', size: 86, tone: 'sand' },
+  { label: 'Problem Solving', size: 102, tone: 'sand' },
+];
+
+const MILESTONES = [
+  {
+    label: "Aug–Sep '26",
+    year: '2026',
+    meta: 'CODEALPHA · AUG – SEP 2026 · HYBRID (LUCKNOW)',
+    title: 'Python Programming Intern',
+    desc: 'Completed a 2-month Python Programming Internship at CodeAlpha (Credential ID: CA/DF1/242408), building a Rule-Based Chatbot and a Stock Portfolio Tracker with TXT/CSV export.',
+    showCert: true,
+  },
+  {
+    label: '2026',
+    year: '2026',
+    meta: 'PROJECTS · FULL-STACK & BROWSER GAMES',
+    title: 'AI College Assistant & Desi Tekken',
+    desc: 'Engineered an NLP-powered college assistant for GITM Lucknow with Flask, scikit-learn & SQLite, and launched Desi Tekken—a 2D arcade fighting game built in pure JavaScript.',
+    showCert: false,
+  },
+  {
+    label: 'B.Tech IT',
+    year: '2025+',
+    meta: 'EDUCATION · GOEL INSTITUTE OF TECHNOLOGY & MANAGEMENT',
+    title: 'B.Tech in Information Technology',
+    desc: 'Pursuing B.Tech IT in Lucknow while serving as a Xenon Core Team member—collaborating across tech events, building real software projects, and sharpening full-stack fundamentals.',
+    showCert: false,
+  },
+  {
+    label: '2025',
+    year: '2025',
+    meta: 'FOUNDATIONS · GUIDED BY ANJALI MA\'AM',
+    title: 'Started Python & Web Development',
+    desc: 'Began programming with Python, HTML, CSS, and JavaScript under the mentorship of Anjali Ma\'am—turning early scripts and web experiments into live GitHub deployments.',
+    showCert: false,
+  },
+];
+
+// ===== HELPERS =====
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const isDesktop = () => window.innerWidth > 960;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.documentElement.classList.add('js');
+
+// ===== NAV, PROGRESS BAR & LIGHT/DARK SWITCH =====
+const bar = document.getElementById('progress');
 const navbar = document.getElementById('navbar');
 const navToggle = document.getElementById('navToggle');
+const navLinks = document.querySelectorAll('#navMenu a');
+const lightSections = ['about', 'projects', 'skills', 'journey'];
+const watchIds = ['home', 'about', 'work', 'projects', 'skills', 'journey', 'contact'];
+
 if (navbar && navToggle) {
   navToggle.addEventListener('click', (e) => {
     e.stopPropagation();
     const open = navbar.classList.toggle('open');
     navToggle.setAttribute('aria-expanded', String(open));
   });
-  navbar.querySelectorAll('nav a').forEach(a => {
-    a.addEventListener('click', () => {
+  navLinks.forEach((a) => {
+    a.addEventListener('click', (e) => {
       navbar.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
+      const href = a.getAttribute('href');
+      if (isDesktop() && href && href.startsWith('#')) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const vh = window.innerHeight || 900;
+          let top = target.offsetTop;
+          if (href === '#about') {
+            top = target.offsetTop + (target.offsetHeight - vh) * 0.48;
+          } else if (href === '#work') {
+            top = target.offsetTop + (target.offsetHeight - vh) * 0.14;
+          } else if (href === '#projects') {
+            top = target.offsetTop + 40;
+          }
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }
     });
   });
 }
 
-// ===== ACTIVE NAVIGATION HIGHLIGHT =====
-const links = document.querySelectorAll('.nav nav a');
-const watchIds = ['home', 'about', 'services', 'projects', 'experience', 'contact'];
+document.querySelector('.hero-cta')?.addEventListener('click', (e) => {
+  const work = document.getElementById('work');
+  if (isDesktop() && work) {
+    e.preventDefault();
+    const vh = window.innerHeight || 900;
+    window.scrollTo({ top: work.offsetTop + (work.offsetHeight - vh) * 0.14, behavior: 'smooth' });
+  }
+});
+
 const navObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
+  entries.forEach((e) => {
     if (e.isIntersecting) {
-      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      const targetHref = e.target.id === 'home' ? '#about' : `#${e.target.id}`;
+      navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === targetHref));
     }
   });
-}, { threshold: 0.35 });
+}, { threshold: 0.25 });
 
-watchIds.forEach(id => {
+watchIds.forEach((id) => {
   const el = document.getElementById(id);
   if (el) navObserver.observe(el);
 });
 
-// ===== CLICK SPARK BURST (SLEEK MICRO-INTERACTION) =====
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const triggerSparkBurst = (x, y) => {
-  if (prefersReducedMotion) return;
-  const sparkCount = 8;
-  for (let i = 0; i < sparkCount; i++) {
-    const spark = document.createElement('div');
-    spark.className = 'click-spark';
-
-    const size = Math.random() * 4 + 3;
-    const angle = (Math.PI * 2 / sparkCount) * i + (Math.random() - 0.5) * 0.4;
-    const distance = Math.random() * 45 + 20;
-    const tx = Math.cos(angle) * distance;
-    const ty = Math.sin(angle) * distance;
-
-    spark.style.width = `${size}px`;
-    spark.style.height = `${size}px`;
-    spark.style.left = `${x}px`;
-    spark.style.top = `${y}px`;
-    spark.style.setProperty('--tx', `${tx}px`);
-    spark.style.setProperty('--ty', `${ty}px`);
-
-    document.body.appendChild(spark);
-    setTimeout(() => spark.remove(), 750);
-  }
-};
-
-window.addEventListener('click', (e) => {
-  triggerSparkBurst(e.clientX, e.clientY);
-});
-
-// ===== SCROLL REVEAL (JS ENABLED) =====
-document.documentElement.classList.add('js');
-
+// ===== SCROLL REVEAL =====
 const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
+  entries.forEach((e) => {
     if (e.isIntersecting) {
       e.target.classList.add('in');
       revealObserver.unobserve(e.target);
@@ -83,271 +209,610 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll('.big, .glass, .modern-frame, .statement h2, .statement p, .rows li, .proj, .intern-card, .item, .links a').forEach(el => {
-  el.classList.add('rv');
-  if (el.matches('.rows li, .item, .links a')) {
-    const siblings = [...el.parentNode.children];
-    el.style.animationDelay = (siblings.indexOf(el) * 0.08) + 's';
-  }
-  revealObserver.observe(el);
-});
+document.querySelectorAll('.rv').forEach((el) => revealObserver.observe(el));
 
-// ===== BIG NAME LETTER ASSEMBLE ANIMATION ("Ek ek karke letters aaye aur collect ho") =====
-const bigName = document.getElementById('bigName');
-if (bigName) {
-  const nameObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        bigName.classList.add('assembled');
-        // Trigger celebratory sparks across name when letters finish gathering slowly
-        setTimeout(() => {
-          const rect = bigName.getBoundingClientRect();
-          triggerSparkBurst(rect.left + rect.width * 0.35, rect.top + rect.height * 0.5);
-          triggerSparkBurst(rect.left + rect.width * 0.65, rect.top + rect.height * 0.5);
-        }, 3600);
-        nameObserver.unobserve(bigName);
-      }
-    });
-  }, { threshold: 0.25 });
-  nameObserver.observe(bigName);
-}
-
-// ===== HERO PARALLAX & 3D INTERACTIVE PHOTO MOVEMENT =====
-const heroTitle = document.querySelector('.hero h1');
-const heroStage = document.getElementById('heroStage');
-const heroPhoto = document.getElementById('heroPhoto');
-const heroHalo = document.getElementById('heroHalo');
-const badgeLeft = document.getElementById('badgeLeft');
-const badgeRight = document.getElementById('badgeRight');
-
-window.addEventListener('scroll', () => {
-  if (heroTitle && window.scrollY < window.innerHeight) {
-    heroTitle.style.transform = `translateY(${window.scrollY * 0.22}px)`;
-  }
-}, { passive: true });
-
-// Mouse cursor glow + hero multi-plane parallax + floating orbs
-const glow = document.createElement('div');
-glow.className = 'glow';
-document.body.appendChild(glow);
-
-const drifters = document.querySelectorAll('.float-card, .orb');
-const aboutFrame = document.getElementById('aboutFrame');
-const aboutGlare = document.getElementById('aboutGlare');
-
+// ===== HERO PORTRAIT PARALLAX =====
+const heroPortrait = document.getElementById('heroPortrait');
 window.addEventListener('mousemove', (e) => {
-  glow.style.left = e.clientX + 'px';
-  glow.style.top = e.clientY + 'px';
+  if (!heroPortrait || prefersReducedMotion || window.scrollY > window.innerHeight) return;
+  const x = (e.clientX / window.innerWidth - 0.5) * 16;
+  const y = (e.clientY / window.innerHeight - 0.5) * 9;
+  heroPortrait.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+});
 
-  const x = e.clientX / window.innerWidth - 0.5;
-  const y = e.clientY / window.innerHeight - 0.5;
+// ===== 04 · 3D CURVED COVERFLOW SETUP =====
+const cfTrack = document.getElementById('coverflowTrack');
+const coverflowIntro = document.getElementById('coverflowIntro');
+const wfIndex = document.getElementById('wfIndex');
+const wfCat = document.getElementById('wfCat');
+const wfTitle = document.getElementById('wfTitle');
+const wfDesc = document.getElementById('wfDesc');
+const wfGithub = document.getElementById('wfGithub');
+const wfLive = document.getElementById('wfLive');
+let cfFloat = 0;
+let cfTarget = 0;
+let cfManualMode = false;
 
-  // Hero photo interactive 3D tilt & halo tracking
-  if (heroPhoto && window.scrollY < window.innerHeight) {
-    const tiltX = -y * 14;
-    const tiltY = x * 16;
-    heroPhoto.style.transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
-
-    if (heroHalo) {
-      heroHalo.style.transform = `translateX(calc(-50% + ${-x * 30}px)) translateY(${-y * 20}px) scale(1.04)`;
-    }
-    if (badgeLeft) {
-      badgeLeft.style.transform = `translate(${x * 18}px, ${y * 12}px)`;
-    }
-    if (badgeRight) {
-      badgeRight.style.transform = `translate(${x * -20}px, ${y * -14}px)`;
-    }
-  }
-
-  // Floating background cards drift
-  drifters.forEach((el, i) => {
-    const depth = (i % 3 + 1) * 12;
-    el.style.transform = `translate(${-x * depth}px, ${-y * depth}px)`;
-  });
-
-  // Intro photo frame interactive 3D tilt & holographic glare tracking
-  if (aboutFrame) {
-    const rect = aboutFrame.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      const frameX = e.clientX - rect.left;
-      const frameY = e.clientY - rect.top;
-
-      if (aboutGlare) {
-        aboutGlare.style.setProperty('--mouse-x', `${(frameX / rect.width) * 100}%`);
-        aboutGlare.style.setProperty('--mouse-y', `${(frameY / rect.height) * 100}%`);
+if (cfTrack) {
+  PROJECTS.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'cf-card';
+    card.innerHTML = `<img src="${p.img}" alt="${p.title}" loading="lazy">`;
+    card.addEventListener('click', () => {
+      const nearest = Math.round(cfFloat);
+      if (nearest === i) {
+        window.open(p.live || p.github, '_blank', 'noopener');
+      } else {
+        jumpToWorkProject(i);
       }
+    });
+    cfTrack.appendChild(card);
+  });
+}
 
-      const tiltX = (frameY - rect.height / 2) / 30;
-      const tiltY = -(frameX - rect.width / 2) / 30;
-      aboutFrame.style.transform = `perspective(850px) rotateX(${Math.max(Math.min(tiltX, 8), -8)}deg) rotateY(${Math.max(Math.min(tiltY, 8), -8)}deg)`;
+function renderCoverflowContinuous(pos) {
+  if (!cfTrack) return;
+  const cards = cfTrack.querySelectorAll('.cf-card');
+  const spread = window.innerWidth < 780 ? 200 : 350;
+
+  cards.forEach((card, i) => {
+    const offset = i - pos;
+    const abs = Math.abs(offset);
+    const tx = offset * spread;
+    const tz = -abs * 185;
+    const rotY = clamp(-offset * 24, -36, 36);
+    const scale = Math.max(0.7, 1 - abs * 0.14);
+    const opacity = abs > 2.3 ? 0 : Math.max(0.22, 1 - abs * 0.34);
+
+    card.style.transform = `translate(-50%, -50%) translate3d(${tx}px, 0, ${tz}px) rotateY(${rotY}deg) scale(${scale})`;
+    card.style.zIndex = String(20 - Math.round(abs));
+    card.style.opacity = String(opacity);
+    card.style.filter = abs < 0.45 ? 'brightness(1)' : 'brightness(0.62)';
+  });
+
+  const activeIdx = clamp(Math.round(pos), 0, PROJECTS.length - 1);
+  const p = PROJECTS[activeIdx];
+  if (wfIndex) wfIndex.textContent = p.num;
+  if (wfCat) wfCat.textContent = p.cat;
+  if (wfTitle) wfTitle.textContent = p.title;
+  if (wfDesc) wfDesc.textContent = p.desc;
+  if (wfGithub) wfGithub.href = p.github;
+  if (wfLive) {
+    if (p.live) {
+      wfLive.style.display = 'inline-flex';
+      wfLive.href = p.live;
+      wfLive.textContent = p.liveLabel;
+    } else {
+      wfLive.style.display = 'none';
     }
   }
-});
-
-// Reset tilt when mouse leaves sections
-if (aboutFrame) {
-  aboutFrame.addEventListener('mouseleave', () => {
-    aboutFrame.style.transform = 'perspective(850px) rotateX(0deg) rotateY(0deg)';
-  });
 }
 
-if (heroStage) {
-  heroStage.addEventListener('mouseleave', () => {
-    if (heroPhoto) heroPhoto.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
-    if (heroHalo) heroHalo.style.transform = 'translateX(-50%) translateY(0px)';
-  });
-}
-
-// ===== PROJECT CARDS 3D INTERACTIVE TILT =====
-document.querySelectorAll('.shot-wrapper').forEach(wrapper => {
-  const shot = wrapper.querySelector('.shot');
-  if (!shot) return;
-
-  wrapper.addEventListener('mousemove', (e) => {
-    const rect = wrapper.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const tiltX = (y - rect.height / 2) / 20;
-    const tiltY = -(x - rect.width / 2) / 20;
-    shot.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.03)`;
-  });
-
-  wrapper.addEventListener('mouseleave', () => {
-    shot.style.transform = 'perspective(900px) rotateY(-4deg) scale(1)';
-  });
-});
-
-// ===== MAGNETIC BUTTONS PHYSICS =====
-document.querySelectorAll('.pill, .circle, .lime, .enter-btn, .mute, .chat').forEach(btn => {
-  btn.addEventListener('mousemove', (e) => {
-    const rect = btn.getBoundingClientRect();
-    const x = e.clientX - (rect.left + rect.width / 2);
-    const y = e.clientY - (rect.top + rect.height / 2);
-    btn.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px)`;
-  });
-
-  btn.addEventListener('mouseleave', () => {
-    btn.style.transform = '';
-  });
-});
-
-// ===== PHOTO LOADING CHECK (HIDES FALLBACK LABELS) =====
-document.querySelectorAll('.cutout, .shot').forEach(el => {
-  const style = el.getAttribute('style');
-  if (!style) return;
-  const match = style.match(/url\(['"]?([^'")]+)['"]?\)/);
-  if (!match) return;
-  const img = new Image();
-  img.onload = () => el.classList.add('has-img');
-  img.src = match[1];
-});
-
-// ===== STUDIO ENTER EFFECT (SHOCKWAVE RINGS + FLOATING CODE GLYPHS + AUDIO TOAST) =====
-const CODE_GLYPHS = ['</>', '{ }', '✦', '◆', '()', '=>', '01', '★'];
-
-const spawnAmbientMote = (startBottom = null) => {
-  if (prefersReducedMotion) return;
-  if (document.querySelectorAll('.ambient-mote').length >= 18) return;
-
-  const mote = document.createElement('div');
-  mote.className = Math.random() > 0.45 ? 'ambient-mote' : 'ambient-mote cool';
-  mote.textContent = CODE_GLYPHS[Math.floor(Math.random() * CODE_GLYPHS.length)];
-
-  const fontSize = Math.random() * 5 + 11;
-  const duration = Math.random() * 6 + 9;
-  const drift = (Math.random() - 0.5) * 100;
-  const rot = (Math.random() - 0.5) * 35;
-  const opacity = (Math.random() * 0.35 + 0.35).toFixed(2);
-
-  mote.style.fontSize = `${fontSize}px`;
-  mote.style.left = `${Math.random() * 94 + 3}vw`;
-  if (startBottom !== null) {
-    mote.style.bottom = `${startBottom}vh`;
+function jumpToWorkProject(idx) {
+  const workSec = document.getElementById('work');
+  if (isDesktop() && workSec) {
+    const scrollable = workSec.offsetHeight - window.innerHeight;
+    const targetP = lerp(0.14, 0.92, idx / Math.max(1, PROJECTS.length - 1));
+    window.scrollTo({ top: workSec.offsetTop + scrollable * targetP, behavior: 'smooth' });
+  } else {
+    cfManualMode = true;
+    cfTarget = idx;
   }
-  mote.style.setProperty('--mote-drift', `${drift}px`);
-  mote.style.setProperty('--mote-rot', `${rot}deg`);
-  mote.style.setProperty('--mote-op', opacity);
-  mote.style.animationDuration = `${duration}s`;
+}
 
-  document.body.appendChild(mote);
-  setTimeout(() => mote.remove(), duration * 1000);
-};
+document.getElementById('cfPrev')?.addEventListener('click', () => {
+  const cur = Math.round(cfFloat);
+  jumpToWorkProject((cur - 1 + PROJECTS.length) % PROJECTS.length);
+});
+document.getElementById('cfNext')?.addEventListener('click', () => {
+  const cur = Math.round(cfFloat);
+  jumpToWorkProject((cur + 1) % PROJECTS.length);
+});
+renderCoverflowContinuous(0);
 
-let motesStarted = false;
-const triggerStudioEntrance = (x, y) => {
-  if (!prefersReducedMotion) {
-    ['enter-ring', 'enter-ring secondary'].forEach((cls, idx) => {
-      setTimeout(() => {
-        const ring = document.createElement('div');
-        ring.className = cls;
-        ring.style.left = `${x}px`;
-        ring.style.top = `${y}px`;
-        document.body.appendChild(ring);
-        setTimeout(() => ring.remove(), 1400);
-      }, idx * 140);
+// ===== 05 · SPLIT-SCREEN PROJECT VIEWER =====
+const spNum = document.getElementById('spNum');
+const spTitle = document.getElementById('spTitle');
+const spTagline = document.getElementById('spTagline');
+const spProblem = document.getElementById('spProblem');
+const spPills = document.getElementById('spPills');
+const spGithub = document.getElementById('spGithub');
+const spLive = document.getElementById('spLive');
+const spImg = document.getElementById('spImg');
+const spContent = document.getElementById('spContent');
+const spFrame = document.getElementById('spFrame');
+const spTabs = document.querySelectorAll('#spTabs button');
+let activeSplitIdx = 0;
+
+function setSplitProject(idx, animate = true) {
+  if (idx === activeSplitIdx && animate) return;
+  const p = PROJECTS[idx];
+  if (!p) return;
+  activeSplitIdx = idx;
+  spTabs.forEach((b, bi) => b.classList.toggle('active', bi === idx));
+
+  const apply = () => {
+    if (spNum) spNum.textContent = `${p.num} · ${p.cat}`;
+    if (spTitle) spTitle.textContent = p.title;
+    if (spTagline) spTagline.textContent = p.tagline;
+    if (spProblem) spProblem.textContent = p.problem;
+    if (spPills) spPills.innerHTML = p.pills.map((t) => `<span>${t}</span>`).join('');
+    if (spGithub) spGithub.href = p.github;
+    if (spLive) {
+      if (p.live) {
+        spLive.style.display = 'inline-block';
+        spLive.href = p.live;
+        spLive.textContent = p.liveLabel;
+      } else {
+        spLive.style.display = 'none';
+      }
+    }
+    if (spImg) {
+      spImg.src = p.img;
+      spImg.alt = p.title;
+    }
+  };
+
+  if (!animate) {
+    apply();
+    return;
+  }
+
+  spContent?.classList.add('switching');
+  spFrame?.classList.add('switching');
+  setTimeout(() => {
+    apply();
+    spContent?.classList.remove('switching');
+    spFrame?.classList.remove('switching');
+  }, 160);
+}
+
+spTabs.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const idx = Number(btn.dataset.idx);
+    const splitSec = document.getElementById('projects');
+    if (isDesktop() && splitSec) {
+      const scrollable = splitSec.offsetHeight - window.innerHeight;
+      const targetP = (idx + 0.3) / PROJECTS.length;
+      window.scrollTo({ top: splitSec.offsetTop + scrollable * targetP, behavior: 'smooth' });
+    } else {
+      setSplitProject(idx, true);
+    }
+  });
+});
+
+// ===== 02, 03, 04, 05 · UNIFIED SCROLL-SCRUB CHOREOGRAPHY =====
+const impactSec = document.getElementById('impact');
+const impactBlueWash = document.getElementById('impactBlueWash');
+const blueArch = document.getElementById('blueArch');
+const statsLeft = document.getElementById('statsLeft');
+const statsRight = document.getElementById('statsRight');
+
+const aboutSec = document.getElementById('about');
+const aboutPortal = document.getElementById('aboutPortal');
+const workSec = document.getElementById('work');
+const splitSec = document.getElementById('projects');
+
+function updateScrollChoreography() {
+  const vh = window.innerHeight || 900;
+  const h = document.documentElement;
+
+  if (bar) {
+    const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+    bar.style.width = `${pct}%`;
+  }
+
+  // Light vs Dark Navbar detection
+  if (navbar) {
+    const probeY = 72;
+    let onLight = false;
+    for (const id of lightSections) {
+      const sec = document.getElementById(id);
+      if (!sec) continue;
+      const r = sec.getBoundingClientRect();
+      if (r.top <= probeY && r.bottom > probeY) {
+        if (id === 'about' && isDesktop()) {
+          const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+          if (p > 0.2 && p < 0.8) onLight = true;
+        } else {
+          onLight = true;
+        }
+        break;
+      }
+    }
+    navbar.classList.toggle('light-nav', onLight);
+  }
+
+  if (!isDesktop() || prefersReducedMotion) {
+    return;
+  }
+
+  // 02 · Blue Arch shrink & corner stats reveal (00:03 -> 00:04)
+  if (impactSec && blueArch && statsLeft && statsRight) {
+    const r = impactSec.getBoundingClientRect();
+    const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+    const shrinkP = clamp(p / 0.6, 0, 1);
+    const ease = 1 - Math.pow(1 - shrinkP, 3);
+    const archScale = lerp(1.18, 1.0, ease);
+    blueArch.style.transform = `scale(${archScale})`;
+
+    if (impactBlueWash) {
+      const washOp = clamp(1 - shrinkP * 1.45, 0, 1);
+      impactBlueWash.style.opacity = String(washOp);
+    }
+
+    const statP = clamp((p - 0.22) / 0.42, 0, 1);
+    statsLeft.style.opacity = String(statP);
+    statsLeft.style.transform = `translateX(${lerp(40, 0, statP)}px)`;
+    statsRight.style.opacity = String(statP);
+    statsRight.style.transform = `translateX(${lerp(-40, 0, statP)}px)`;
+  }
+
+  // 03 · Cream Arch Portal expand & shrink (00:05 -> 00:07)
+  if (aboutSec && aboutPortal) {
+    const r = aboutSec.getBoundingClientRect();
+    const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+
+    let topInset = 0;
+    let sideInset = 0;
+    let radius = '0px';
+
+    if (p < 0.42) {
+      const t = clamp(p / 0.42, 0, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      topInset = lerp(8, 0, ease);
+      sideInset = lerp(22, 0, ease);
+      const topR = Math.round(lerp(180, 0, ease));
+      const botR = Math.round(lerp(18, 0, ease));
+      radius = `${topR}px ${topR}px ${botR}px ${botR}px`;
+    } else if (p > 0.68) {
+      const t = clamp((p - 0.68) / 0.32, 0, 1);
+      const ease = t * t;
+      topInset = lerp(0, 10, ease);
+      sideInset = lerp(0, 24, ease);
+      const rPx = Math.round(lerp(0, 26, ease));
+      radius = `${rPx}px`;
+    }
+
+    aboutPortal.style.clipPath = `inset(${topInset}% ${sideInset}% ${topInset}% ${sideInset}% round ${radius})`;
+  }
+
+  // 04 · Selected Work 3D Coverflow continuous scroll scrub (00:08 -> 00:11)
+  if (workSec) {
+    const r = workSec.getBoundingClientRect();
+    const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+    if (coverflowIntro) {
+      coverflowIntro.style.opacity = p < 0.1 ? String(clamp(1 - p / 0.1, 0, 1)) : '0';
+    }
+    const flowP = clamp((p - 0.1) / 0.85, 0, 1);
+    cfTarget = flowP * (PROJECTS.length - 1);
+    cfManualMode = false;
+  }
+
+  // 05 · Split-screen Core Projects scroll stepping (00:12 -> 00:13)
+  if (splitSec) {
+    const r = splitSec.getBoundingClientRect();
+    if (r.top <= 0 && r.bottom >= vh * 0.4) {
+      const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 0.999);
+      const targetIdx = Math.min(PROJECTS.length - 1, Math.floor(p * PROJECTS.length));
+      if (targetIdx !== activeSplitIdx) {
+        setSplitProject(targetIdx, true);
+      }
+    }
+  }
+}
+
+function tickSmooth() {
+  if (!cfManualMode) {
+    cfFloat += (cfTarget - cfFloat) * 0.14;
+  } else {
+    cfFloat += (cfTarget - cfFloat) * 0.14;
+  }
+  if (Math.abs(cfTarget - cfFloat) > 0.001) {
+    renderCoverflowContinuous(cfFloat);
+  }
+  requestAnimationFrame(tickSmooth);
+}
+
+window.addEventListener('scroll', updateScrollChoreography, { passive: true });
+window.addEventListener('resize', () => {
+  updateScrollChoreography();
+  renderCoverflowContinuous(cfFloat);
+});
+updateScrollChoreography();
+requestAnimationFrame(tickSmooth);
+
+// ===== 06 · INTERACTIVE PHYSICS BUBBLES WITH RISING WAVE =====
+const physicsBox = document.getElementById('physicsBox');
+const physicsWave = document.getElementById('physicsWave');
+let bubbles = [];
+let physicsStarted = false;
+let draggedBubble = null;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+let lastPointerX = 0;
+let lastPointerY = 0;
+
+function initBubbles() {
+  if (!physicsBox) return;
+  physicsBox.querySelectorAll('.skill-bubble').forEach((n) => n.remove());
+  const w = physicsBox.clientWidth || 900;
+  const scaleFactor = w < 640 ? 0.72 : 1;
+
+  if (physicsWave) {
+    physicsWave.classList.remove('risen');
+    setTimeout(() => physicsWave.classList.add('risen'), 240);
+  }
+
+  bubbles = SKILLS.map((s, idx) => {
+    const d = Math.round(s.size * scaleFactor);
+    const r = d / 2;
+    const cols = Math.max(4, Math.floor((w - 60) / 135));
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    const x = Math.max(r + 16, Math.min(w - r - 16, 70 + col * ((w - 140) / Math.max(1, cols - 1)) + (Math.random() - 0.5) * 24));
+    const y = 20 + row * 72 + Math.random() * 14;
+
+    const el = document.createElement('div');
+    el.className = `skill-bubble ${s.tone}`;
+    el.style.width = `${d}px`;
+    el.style.height = `${d}px`;
+    el.textContent = s.label;
+
+    const obj = { el, x, y, vx: (Math.random() - 0.5) * 2.4, vy: 0, r };
+
+    el.addEventListener('pointerdown', (e) => {
+      draggedBubble = obj;
+      const boxRect = physicsBox.getBoundingClientRect();
+      const px = e.clientX - boxRect.left;
+      const py = e.clientY - boxRect.top;
+      dragOffsetX = obj.x - px;
+      dragOffsetY = obj.y - py;
+      lastPointerX = px;
+      lastPointerY = py;
+      obj.vx = 0;
+      obj.vy = 0;
+      el.setPointerCapture(e.pointerId);
+    });
+
+    physicsBox.appendChild(el);
+    return obj;
+  });
+}
+
+if (physicsBox) {
+  physicsBox.addEventListener('pointermove', (e) => {
+    if (!draggedBubble) return;
+    const boxRect = physicsBox.getBoundingClientRect();
+    const px = e.clientX - boxRect.left;
+    const py = e.clientY - boxRect.top;
+    draggedBubble.vx = (px - lastPointerX) * 0.55;
+    draggedBubble.vy = (py - lastPointerY) * 0.55;
+    draggedBubble.x = px + dragOffsetX;
+    draggedBubble.y = py + dragOffsetY;
+    lastPointerX = px;
+    lastPointerY = py;
+  });
+
+  const releaseBubble = () => { draggedBubble = null; };
+  physicsBox.addEventListener('pointerup', releaseBubble);
+  physicsBox.addEventListener('pointercancel', releaseBubble);
+}
+
+function stepPhysics() {
+  if (physicsBox && physicsStarted) {
+    const w = physicsBox.clientWidth;
+    const h = physicsBox.clientHeight;
+    const gravity = 0.44;
+    const bounce = 0.54;
+
+    for (let i = 0; i < bubbles.length; i++) {
+      const b = bubbles[i];
+      if (b === draggedBubble) continue;
+
+      b.vy += gravity;
+      b.vx *= 0.992;
+      b.x += b.vx;
+      b.y += b.vy;
+
+      const normX = (b.x / Math.max(1, w)) - 0.5;
+      const floorY = h - 122 + (normX * normX) * 145;
+
+      if (b.y + b.r > floorY) {
+        b.y = floorY - b.r;
+        b.vy *= -bounce;
+        if (Math.abs(b.vy) < 0.7) b.vy = 0;
+        b.vx *= 0.92;
+      }
+      if (b.x - b.r < 6) {
+        b.x = 6 + b.r;
+        b.vx *= -0.7;
+      } else if (b.x + b.r > w - 6) {
+        b.x = w - 6 - b.r;
+        b.vx *= -0.7;
+      }
+    }
+
+    for (let i = 0; i < bubbles.length; i++) {
+      for (let j = i + 1; j < bubbles.length; j++) {
+        const a = bubbles[i];
+        const b = bubbles[j];
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.hypot(dx, dy) || 0.01;
+        const minDist = a.r + b.r + 3;
+        if (dist < minDist) {
+          const overlap = (minDist - dist) * 0.5;
+          const nx = dx / dist;
+          const ny = dy / dist;
+          if (a !== draggedBubble) { a.x -= nx * overlap; a.y -= ny * overlap; }
+          if (b !== draggedBubble) { b.x += nx * overlap; b.y += ny * overlap; }
+          const dvx = b.vx - a.vx;
+          const dvy = b.vy - a.vy;
+          const rel = dvx * nx + dvy * ny;
+          if (rel < 0) {
+            const imp = rel * 0.72;
+            if (a !== draggedBubble) { a.vx += imp * nx; a.vy += imp * ny; }
+            if (b !== draggedBubble) { b.vx -= imp * nx; b.vy -= imp * ny; }
+          }
+        }
+      }
+    }
+
+    bubbles.forEach((b) => {
+      b.el.style.transform = `translate3d(${b.x - b.r}px, ${b.y - b.r}px, 0)`;
     });
   }
+  requestAnimationFrame(stepPhysics);
+}
 
-  if (!motesStarted) {
-    motesStarted = true;
-    for (let i = 0; i < 10; i++) {
-      setTimeout(() => spawnAmbientMote(Math.random() * 40), i * 180);
+if (physicsBox) {
+  const skillsObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !physicsStarted) {
+      physicsStarted = true;
+      initBubbles();
     }
-    setInterval(() => spawnAmbientMote(), 950);
+  }, { threshold: 0.2 });
+  skillsObs.observe(physicsBox);
+  requestAnimationFrame(stepPhysics);
+}
+
+document.getElementById('resetBubbles')?.addEventListener('click', () => {
+  physicsStarted = true;
+  initBubbles();
+});
+
+// ===== 07 · ROTATING ORBITAL JOURNEY DIAL =====
+const orbitalDial = document.getElementById('orbitalDial');
+const orbitalArm = document.getElementById('orbitalArm');
+const dialYear = document.getElementById('dialYear');
+const dialStep = document.getElementById('dialStep');
+const journeyCard = document.getElementById('journeyCard');
+const jcMeta = document.getElementById('jcMeta');
+const jcTitle = document.getElementById('jcTitle');
+const jcDesc = document.getElementById('jcDesc');
+const jcCertWrap = document.getElementById('jcCertWrap');
+const dialAngles = [-45, 45, 135, 225];
+let activeMilestone = 0;
+
+if (orbitalDial) {
+  const radius = orbitalDial.clientWidth < 310 ? 117 : 142;
+  const cx = (orbitalDial.clientWidth || 340) / 2;
+  const cy = (orbitalDial.clientHeight || 340) / 2;
+
+  MILESTONES.forEach((m, i) => {
+    const rad = (dialAngles[i] * Math.PI) / 180;
+    const node = document.createElement('button');
+    node.type = 'button';
+    node.className = 'orbit-node';
+    node.style.left = `${cx + Math.cos(rad) * radius}px`;
+    node.style.top = `${cy + Math.sin(rad) * radius}px`;
+    node.innerHTML = `<i></i><span>${m.label}</span>`;
+    node.addEventListener('click', () => {
+      activeMilestone = i;
+      renderMilestone(true);
+    });
+    orbitalDial.appendChild(node);
+  });
+}
+
+function renderMilestone(animate = false) {
+  const m = MILESTONES[activeMilestone];
+  if (orbitalArm) {
+    orbitalArm.style.transform = `translateY(-50%) rotate(${dialAngles[activeMilestone]}deg)`;
+  }
+  if (dialYear) dialYear.textContent = m.year;
+  if (dialStep) dialStep.textContent = `0${activeMilestone + 1} / 0${MILESTONES.length}`;
+
+  document.querySelectorAll('.orbit-node').forEach((n, idx) => {
+    n.classList.toggle('active', idx === activeMilestone);
+  });
+
+  const applyCard = () => {
+    if (jcMeta) jcMeta.textContent = m.meta;
+    if (jcTitle) jcTitle.textContent = m.title;
+    if (jcDesc) jcDesc.textContent = m.desc;
+    if (jcCertWrap) jcCertWrap.style.display = m.showCert ? 'grid' : 'none';
+  };
+
+  if (!animate || !journeyCard) {
+    applyCard();
+    return;
   }
 
-  const toast = document.createElement('div');
-  toast.className = 'audio-toast';
-  toast.innerHTML = '<i></i><span>Now Playing · Chill Wave</span>';
-  document.body.appendChild(toast);
-  requestAnimationFrame(() => toast.classList.add('show'));
+  journeyCard.classList.add('switching');
   setTimeout(() => {
-    toast.classList.remove('show');
-    setTimeout(() => toast.remove(), 450);
-  }, 4200);
+    applyCard();
+    journeyCard.classList.remove('switching');
+  }, 150);
+}
+
+document.getElementById('dialPrev')?.addEventListener('click', () => {
+  activeMilestone = (activeMilestone - 1 + MILESTONES.length) % MILESTONES.length;
+  renderMilestone(true);
+});
+document.getElementById('dialNext')?.addEventListener('click', () => {
+  activeMilestone = (activeMilestone + 1) % MILESTONES.length;
+  renderMilestone(true);
+});
+renderMilestone(false);
+
+// ===== 08 · PROOF COUNTER ROLL-UP & CATEGORY TABS =====
+const proofCount = document.getElementById('proofCount');
+const proofSubLabel = document.getElementById('proofSubLabel');
+const proofBarFill = document.getElementById('proofBarFill');
+const proofTabs = document.querySelectorAll('#proofTabs button');
+const proofItems = document.querySelectorAll('#proofList li');
+
+const PROOF_META = {
+  all: { count: 6, label: 'verified projects & credentials', pct: 100 },
+  cert: { count: 1, label: 'verified CodeAlpha internship credential', pct: 25 },
+  web: { count: 3, label: 'live deployed web applications', pct: 58 },
+  python: { count: 2, label: 'CodeAlpha Python internship tools', pct: 42 },
 };
 
-// ===== ENTER GATE & BACKGROUND MUSIC =====
-const SONG_START = 0;
-const MAX_VOLUME = 0.65;
-const gate = document.getElementById('gate');
-const bgm = document.getElementById('bgm');
-const muteBtn = document.getElementById('mute');
-const enterBtn = document.getElementById('enterBtn');
+function animateCount(target) {
+  if (!proofCount) return;
+  const start = Number(proofCount.textContent) || 0;
+  const startTime = performance.now();
+  const dur = 480;
+  const step = (now) => {
+    const t = clamp((now - startTime) / dur, 0, 1);
+    const val = Math.round(lerp(start, target, 1 - Math.pow(1 - t, 3)));
+    proofCount.textContent = String(val);
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
-if (enterBtn && gate) {
-  enterBtn.addEventListener('click', (e) => {
-    const cx = e.clientX || window.innerWidth / 2;
-    const cy = e.clientY || window.innerHeight / 2;
-    triggerSparkBurst(cx, cy);
-    triggerStudioEntrance(cx, cy);
-    gate.classList.add('out');
-    document.body.classList.remove('locked');
-    setTimeout(() => gate.remove(), 900);
+proofTabs.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    proofTabs.forEach((b) => b.classList.toggle('active', b === btn));
+    proofItems.forEach((li) => {
+      li.classList.toggle('hidden', f !== 'all' && li.dataset.cat !== f);
+    });
+    const meta = PROOF_META[f] || PROOF_META.all;
+    animateCount(meta.count);
+    if (proofSubLabel) proofSubLabel.textContent = meta.label;
+    if (proofBarFill) proofBarFill.style.width = `${meta.pct}%`;
+  });
+});
 
-    if (bgm) {
-      bgm.volume = 0;
-      bgm.currentTime = SONG_START;
-      bgm.play().catch(() => { });
-
-      let vol = 0;
-      const fadeInterval = setInterval(() => {
-        vol = Math.min(vol + 0.05, MAX_VOLUME);
-        bgm.volume = vol;
-        if (vol >= MAX_VOLUME) clearInterval(fadeInterval);
-      }, 150);
+const proofStage = document.getElementById('proof');
+let proofCounted = false;
+if (proofStage && proofCount) {
+  const proofObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !proofCounted) {
+      proofCounted = true;
+      proofCount.textContent = '0';
+      animateCount(6);
     }
-  });
+  }, { threshold: 0.25 });
+  proofObs.observe(proofStage);
 }
 
-if (muteBtn && bgm) {
-  muteBtn.addEventListener('click', () => {
-    bgm.muted = !bgm.muted;
-    muteBtn.textContent = bgm.muted ? '🔇' : '🔊';
-  });
-}
-
-// ===== PRE-DRAFTED CONTACT EMAIL SYNC & COPY =====
+// ===== PRE-DRAFTED EMAIL CONTACT SYNC & COPY =====
 const mailSubject = document.getElementById('mailSubject');
 const mailBody = document.getElementById('mailBody');
 const sendGmailBtn = document.getElementById('sendGmailBtn');
@@ -383,6 +848,27 @@ if (copyDraftBtn && mailSubject && mailBody) {
     } catch {
       copyDraftBtn.textContent = CONTACT_EMAIL;
       setTimeout(() => { copyDraftBtn.textContent = 'Copy Draft'; }, 2500);
+    }
+  });
+}
+
+// ===== OPTIONAL FLOATING BGM TOGGLE =====
+const bgm = document.getElementById('bgm');
+const audioToggle = document.getElementById('audioToggle');
+const audioLabel = document.getElementById('audioLabel');
+
+if (bgm && audioToggle && audioLabel) {
+  bgm.volume = 0.55;
+  audioToggle.addEventListener('click', () => {
+    if (bgm.paused) {
+      bgm.play().then(() => {
+        audioToggle.classList.add('playing');
+        audioLabel.textContent = 'Chill Wave · Playing';
+      }).catch(() => {});
+    } else {
+      bgm.pause();
+      audioToggle.classList.remove('playing');
+      audioLabel.textContent = 'Play BGM';
     }
   });
 }
