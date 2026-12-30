@@ -8,7 +8,7 @@ const PROJECTS = [
     problem:
       'Students ask the same admission, fee, hostel, and placement questions in dozens of ways. Built a TF-IDF + Cosine Similarity NLP pipeline backed by Flask and SQLite with voice input and an admin FAQ dashboard.',
     desc: 'Full-stack NLP college assistant for GITM Lucknow built with Flask, scikit-learn (TF-IDF & Cosine Similarity), and SQLite.',
-    img: 'images/project-ai-chatbot.png',
+    img: 'images/project-ai-chatbot.webp',
     pills: ['Python', 'Flask', 'scikit-learn', 'SQLite'],
     github: 'https://github.com/sheetlavishwakarma-IT/Ai-chatbot',
     live: 'https://sheetlavishwakarma-it.github.io/Ai-chatbot/',
@@ -22,7 +22,7 @@ const PROJECTS = [
     problem:
       'Wanted a responsive, arcade-grade 2D fighter running smoothly on both desktop keyboards and mobile touchscreens without external game engines. Engineered custom fighter sprites, hitboxes, combos, and sound effects.',
     desc: 'Tekken-style 2D arcade fighting game built in pure HTML, CSS, and JavaScript with custom fighters, combos, and mobile controls.',
-    img: 'images/project-desi-tekken.png',
+    img: 'images/project-desi-tekken.webp',
     pills: ['HTML5', 'CSS3', 'JavaScript', 'Canvas'],
     github: 'https://github.com/sheetlavishwakarma-IT/desi-tekken',
     live: 'https://sheetlavishwakarma-it.github.io/desi-tekken/',
@@ -36,7 +36,7 @@ const PROJECTS = [
     problem:
       'Built during my CodeAlpha Python internship to eliminate manual investment math. Looks up stock prices from a structured dictionary, computes per-holding and total valuations, and exports formatted TXT or CSV reports.',
     desc: 'Python investment tool built during the CodeAlpha internship that calculates total portfolio value and exports TXT/CSV reports.',
-    img: 'images/project-stock-tracker.png',
+    img: 'images/project-stock-tracker.webp',
     pills: ['Python 3', 'CSV / TXT Export', 'Finance'],
     github: 'https://github.com/sheetlavishwakarma-IT/CodeAlpha_StockPortfolioTracker',
     live: '',
@@ -50,7 +50,7 @@ const PROJECTS = [
     problem:
       'Designed during my CodeAlpha internship to practice clean control flow, modular functions, and interactive CLI loops. Responds dynamically to greetings, time/date queries, help prompts, and jokes.',
     desc: 'Python chatbot built during my CodeAlpha internship handling greetings, time, date, and jokes via clean rule matching.',
-    img: 'images/project-basic-chatbot.png',
+    img: 'images/project-basic-chatbot.webp',
     pills: ['Python 3', 'Rule Engine', 'CLI'],
     github: 'https://github.com/sheetlavishwakarma-IT/CodeAlpha_BasicChatbot',
     live: '',
@@ -64,7 +64,7 @@ const PROJECTS = [
     problem:
       'Crafted without heavy frontend frameworks to showcase projects, verified CodeAlpha credentials, physics-based skills, and pre-drafted contact workflows in one fast static site.',
     desc: 'Personal developer portfolio built with vanilla HTML, CSS, and JavaScript featuring interactive galleries and verified credentials.',
-    img: 'images/project-portfolio.png',
+    img: 'images/project-portfolio.webp',
     pills: ['HTML5', 'CSS3', 'Vanilla JS'],
     github: 'https://github.com/sheetlavishwakarma-IT/portfolio',
     live: 'https://sheetlavishwakarma-it.github.io/portfolio/',
@@ -211,14 +211,328 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.rv').forEach((el) => revealObserver.observe(el));
 
-// ===== HERO PORTRAIT PARALLAX =====
+// ===== HERO PORTRAIT LIVE BLINK + HALKI SMILE RIG (WEBGL) =====
+const heroStage = document.getElementById('heroStage');
 const heroPortrait = document.getElementById('heroPortrait');
+const heroCanvas = document.getElementById('heroCanvas');
+const homeSection = document.getElementById('home');
+
+let parallaxRaf = 0;
+let targetParallaxX = 0;
+let targetParallaxY = 0;
 window.addEventListener('mousemove', (e) => {
-  if (!heroPortrait || prefersReducedMotion || window.scrollY > window.innerHeight) return;
-  const x = (e.clientX / window.innerWidth - 0.5) * 16;
-  const y = (e.clientY / window.innerHeight - 0.5) * 9;
-  heroPortrait.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-});
+  if (!heroStage || prefersReducedMotion || window.scrollY > window.innerHeight) return;
+  targetParallaxX = (e.clientX / window.innerWidth - 0.5) * 14;
+  targetParallaxY = (e.clientY / window.innerHeight - 0.5) * 8;
+  if (!parallaxRaf) {
+    parallaxRaf = requestAnimationFrame(() => {
+      parallaxRaf = 0;
+      heroStage.style.transform = `translate3d(${targetParallaxX.toFixed(2)}px, ${targetParallaxY.toFixed(2)}px, 0)`;
+    });
+  }
+}, { passive: true });
+
+function initHeroExpressionRig() {
+  if (!heroPortrait || !heroCanvas || prefersReducedMotion) return;
+
+  const gl = heroCanvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: true });
+  if (!gl) return;
+
+  const VS = `
+    attribute vec2 aPos;
+    varying vec2 vUv;
+    void main() {
+      vUv = aPos * 0.5 + 0.5;
+      vUv.y = 1.0 - vUv.y;
+      gl_Position = vec4(aPos, 0.0, 1.0);
+    }`;
+
+  const FS = `
+    precision highp float;
+    uniform sampler2D uTex;
+    uniform vec2 uSize;
+    uniform float uBlink;
+    uniform float uSmile;
+    varying vec2 vUv;
+
+    float gauss(vec2 p, vec2 c, vec2 r) {
+      vec2 d = (p - c) / r;
+      return exp(-dot(d, d));
+    }
+
+    void eyeBounds(float px, float cx, float cy, float rx, float tiltY, out float yTop, out float yBot) {
+      float nx = clamp((px - cx) / rx, -1.0, 1.0);
+      float arch = sqrt(max(0.0, 1.0 - nx * nx));
+      float cornerY = cy + nx * tiltY;
+      yTop = cornerY - 8.6 * pow(arch, 0.85);
+      yBot = cornerY + 8.6 * pow(arch, 0.90);
+    }
+
+    vec4 sampleCleanLidSkin(vec2 p, float safeMinX, float safeMaxX, float yRef, float t) {
+      float sx = clamp(p.x, safeMinX, safeMaxX);
+      float sy = mix(yRef - 6.5, yRef - 3.6, t);
+      vec4 c0 = texture2D(uTex, vec2(sx, sy) / uSize);
+      vec4 c1 = texture2D(uTex, vec2(sx - 2.0, sy) / uSize);
+      vec4 c2 = texture2D(uTex, vec2(sx + 2.0, sy) / uSize);
+      vec4 skin = (c0 * 0.5 + c1 * 0.25 + c2 * 0.25);
+      skin.rgb *= (1.0 + 0.04 * sin(t * 3.14159));
+      return skin;
+    }
+
+    vec4 renderEye(
+      vec2 p, float cx, float cy, float rx, float tiltY,
+      float safeMinX, float safeMaxX,
+      float glareMinX, float glareMaxX,
+      float blink, float smile
+    ) {
+      float nx = (p.x - cx) / rx;
+      if (abs(nx) >= 1.0) return vec4(0.0);
+
+      float yTop, yBot;
+      eyeBounds(p.x, cx, cy, rx, tiltY, yTop, yBot);
+      yBot -= smile * 0.9 * max(0.0, 1.0 - nx * nx);
+
+      if (p.y < yTop - 4.0 || p.y > yBot + 3.0) return vec4(0.0);
+
+      float edgeFade = smoothstep(1.0, 0.80, abs(nx));
+      float closeY = mix(yTop, yBot, 0.82);
+      float curTop = mix(yTop, closeY, blink);
+      float curBot = mix(yBot, closeY, blink);
+
+      vec4 orig = texture2D(uTex, p / uSize);
+
+      if (p.y <= curTop && blink > 0.01) {
+        float topStart = yTop - 3.2 * blink;
+        if (p.y < topStart) return vec4(0.0);
+
+        float t = clamp((p.y - topStart) / max(0.6, curTop - topStart), 0.0, 1.0);
+        vec4 lidCol = sampleCleanLidSkin(p, safeMinX, safeMaxX, yTop, t);
+        lidCol.rgb *= (1.0 - smoothstep(0.0, 1.0, abs(nx)) * 0.05);
+
+        if (p.x >= glareMinX && p.x <= glareMaxX && p.y <= yTop + 1.0) {
+          float blueExcess = max(0.0, orig.b - max(orig.r, orig.g));
+          lidCol.rgb = mix(lidCol.rgb, orig.rgb, clamp(blueExcess * 1.6, 0.0, 0.55));
+        }
+
+        float distEdge = abs(p.y - curTop);
+        float lash = exp(-pow(distEdge / 1.35, 2.0)) * (0.45 + 0.20 * blink) * edgeFade;
+        lidCol.rgb = mix(lidCol.rgb, vec3(0.11, 0.08, 0.07), lash);
+
+        float topBlend = smoothstep(topStart, topStart + 2.2, p.y) * edgeFade;
+        return mix(orig, lidCol, topBlend * smoothstep(0.01, 0.12, blink));
+      }
+
+      if (p.y >= curBot && blink > 0.01) {
+        float botEnd = yBot + 2.0 * blink;
+        if (p.y > botEnd) return vec4(0.0);
+
+        float t = clamp((p.y - curBot) / max(0.6, botEnd - curBot), 0.0, 1.0);
+        float sy = mix(yBot + 3.0, yBot + 5.5, t);
+        vec4 botSkin = texture2D(uTex, vec2(p.x, sy) / uSize);
+
+        float distEdge = abs(p.y - curBot);
+        float lash = exp(-pow(distEdge / 1.35, 2.0)) * (0.38 + 0.22 * blink) * edgeFade;
+        botSkin.rgb = mix(botSkin.rgb, vec3(0.11, 0.08, 0.07), lash);
+
+        float botBlend = smoothstep(botEnd, botEnd - 2.0, p.y) * edgeFade;
+        return mix(orig, botSkin, botBlend * smoothstep(0.01, 0.12, blink));
+      }
+
+      if (p.y > curTop && p.y < curBot) {
+        vec2 eyeP = vec2(p.x, p.y - blink * 0.4);
+        vec4 eyeCol = texture2D(uTex, eyeP / uSize);
+        float lidShadow = exp(-max(0.0, p.y - curTop) / 2.2) * (0.14 + 0.22 * blink) * edgeFade;
+        eyeCol.rgb *= (1.0 - lidShadow);
+        return eyeCol;
+      }
+
+      return vec4(0.0);
+    }
+
+    void main() {
+      vec2 p = vUv * uSize;
+
+      vec2 disp = vec2(0.0);
+      disp += vec2(-3.0, -4.6) * gauss(p, vec2(368.0, 362.0), vec2(28.0, 20.0));
+      disp += vec2(3.0, -4.6) * gauss(p, vec2(498.0, 360.0), vec2(28.0, 20.0));
+      disp += vec2(-0.8, -1.9) * gauss(p, vec2(398.0, 362.0), vec2(24.0, 16.0));
+      disp += vec2(0.8, -1.9) * gauss(p, vec2(468.0, 361.0), vec2(24.0, 16.0));
+      disp += vec2(0.0, 0.6) * gauss(p, vec2(434.0, 370.0), vec2(24.0, 12.0));
+      disp += vec2(-0.7, -2.0) * gauss(p, vec2(348.0, 326.0), vec2(40.0, 34.0));
+      disp += vec2(0.7, -2.0) * gauss(p, vec2(518.0, 324.0), vec2(40.0, 34.0));
+      disp += vec2(0.0, -0.9) * gauss(p, vec2(335.0, 248.0), vec2(18.0, 14.0));
+      disp += vec2(0.0, -0.9) * gauss(p, vec2(532.0, 248.0), vec2(18.0, 14.0));
+
+      vec2 srcP = p - disp * uSmile;
+      vec4 col = texture2D(uTex, srcP / uSize);
+
+      float dimpleL = gauss(p, vec2(361.0, 357.0), vec2(8.0, 8.0));
+      float dimpleR = gauss(p, vec2(505.0, 355.0), vec2(8.0, 8.0));
+      col.rgb *= 1.0 - 0.055 * uSmile * (dimpleL + dimpleR);
+
+      if (uBlink > 0.005 || uSmile > 0.05) {
+        vec4 leftEye = renderEye(p, 365.0, 245.5, 31.5, 2.0, 342.0, 362.0, 366.0, 380.0, uBlink, uSmile);
+        if (leftEye.a > 0.01) col = leftEye;
+        vec4 rightEye = renderEye(p, 500.0, 245.0, 32.0, -2.0, 492.0, 522.0, 472.0, 487.0, uBlink, uSmile);
+        if (rightEye.a > 0.01) col = rightEye;
+      }
+
+      gl_FragColor = col;
+    }`;
+
+  const compile = (type, src) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
+    return s;
+  };
+  const vs = compile(gl.VERTEX_SHADER, VS);
+  const fs = compile(gl.FRAGMENT_SHADER, FS);
+  if (!vs || !fs) return;
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const uSizeLoc = gl.getUniformLocation(prog, 'uSize');
+  const uBlinkLoc = gl.getUniformLocation(prog, 'uBlink');
+  const uSmileLoc = gl.getUniformLocation(prog, 'uSmile');
+
+  let tex = null;
+  let heroVisible = true;
+  let rigRaf = 0;
+  let hoverBoost = 0;
+  let nextBlinkAt = performance.now() + 900;
+  let blinkStart = -1;
+  let doubleBlinkQueued = false;
+
+  const uploadAndStart = () => {
+    const w = heroPortrait.naturalWidth || 903;
+    const h = heroPortrait.naturalHeight || 1370;
+    heroCanvas.width = w;
+    heroCanvas.height = h;
+    gl.viewport(0, 0, w, h);
+
+    tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, heroPortrait);
+
+    gl.uniform2f(uSizeLoc, w, h);
+    drawFrame(0, 0.25);
+    heroCanvas.classList.add('ready');
+    heroPortrait.classList.add('is-hidden');
+    scheduleRig();
+  };
+
+  function drawFrame(blink, smile) {
+    gl.uniform1f(uBlinkLoc, blink);
+    gl.uniform1f(uSmileLoc, smile);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  function computeBlink(now) {
+    if (blinkStart < 0 && now >= nextBlinkAt) {
+      blinkStart = now;
+    }
+    if (blinkStart < 0) return 0;
+
+    const elapsed = now - blinkStart;
+    const closeDur = 95;
+    const holdDur = 45;
+    const openDur = 145;
+    const total = closeDur + holdDur + openDur;
+
+    if (elapsed < closeDur) {
+      const t = elapsed / closeDur;
+      return t * t;
+    }
+    if (elapsed < closeDur + holdDur) {
+      return 1;
+    }
+    if (elapsed < total) {
+      const t = (elapsed - closeDur - holdDur) / openDur;
+      return 1 - (1 - Math.pow(1 - t, 2.2));
+    }
+
+    blinkStart = -1;
+    if (!doubleBlinkQueued && Math.random() < 0.22) {
+      doubleBlinkQueued = true;
+      nextBlinkAt = now + 220;
+    } else {
+      doubleBlinkQueued = false;
+      nextBlinkAt = now + 2800 + Math.random() * 2000;
+    }
+    return 0;
+  }
+
+  let currentSmile = 0.25;
+  function tickRig(now) {
+    rigRaf = 0;
+    if (!heroVisible || document.hidden || !tex) return;
+
+    const blink = computeBlink(now);
+    // Gentle warm halki smile breathing cycle + cursor proximity warmth
+    const wave = 0.5 + 0.5 * Math.sin(now * 0.00105 - 0.8);
+    const targetSmile = clamp(0.28 + wave * 0.64 + hoverBoost * 0.25, 0, 1);
+    currentSmile += (targetSmile - currentSmile) * 0.06;
+
+    drawFrame(blink, currentSmile);
+    scheduleRig();
+  }
+
+  function scheduleRig() {
+    if (!rigRaf && heroVisible && !document.hidden && tex) {
+      rigRaf = requestAnimationFrame(tickRig);
+    }
+  }
+
+  if (homeSection) {
+    const heroVisObs = new IntersectionObserver((entries) => {
+      heroVisible = entries[0].isIntersecting;
+      if (heroVisible) {
+        nextBlinkAt = performance.now() + 650;
+        scheduleRig();
+      }
+    }, { threshold: 0.05 });
+    heroVisObs.observe(homeSection);
+
+    homeSection.addEventListener('pointermove', (e) => {
+      const rect = homeSection.getBoundingClientRect();
+      const dx = Math.abs(e.clientX / rect.width - 0.5);
+      hoverBoost = clamp(1 - dx * 2.2, 0, 1);
+    }, { passive: true });
+    homeSection.addEventListener('pointerleave', () => { hoverBoost = 0; });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && heroVisible) scheduleRig();
+  });
+
+  if (heroPortrait.complete && heroPortrait.naturalWidth > 0) {
+    uploadAndStart();
+  } else {
+    heroPortrait.addEventListener('load', uploadAndStart, { once: true });
+  }
+}
+
+initHeroExpressionRig();
 
 // ===== 04 · 3D CURVED COVERFLOW SETUP =====
 const cfTrack = document.getElementById('coverflowTrack');
@@ -262,12 +576,11 @@ function renderCoverflowContinuous(pos) {
     const tz = -abs * 185;
     const rotY = clamp(-offset * 24, -36, 36);
     const scale = Math.max(0.7, 1 - abs * 0.14);
-    const opacity = abs > 2.3 ? 0 : Math.max(0.22, 1 - abs * 0.34);
+    const opacity = abs > 2.3 ? 0 : Math.max(0.28, 1 - abs * 0.32);
 
     card.style.transform = `translate(-50%, -50%) translate3d(${tx}px, 0, ${tz}px) rotateY(${rotY}deg) scale(${scale})`;
     card.style.zIndex = String(20 - Math.round(abs));
     card.style.opacity = String(opacity);
-    card.style.filter = abs < 0.45 ? 'brightness(1)' : 'brightness(0.62)';
   });
 
   const activeIdx = clamp(Math.round(pos), 0, PROJECTS.length - 1);
@@ -297,6 +610,7 @@ function jumpToWorkProject(idx) {
   } else {
     cfManualMode = true;
     cfTarget = idx;
+    scheduleCoverflowTick();
   }
 }
 
@@ -393,19 +707,23 @@ const aboutPortal = document.getElementById('aboutPortal');
 const workSec = document.getElementById('work');
 const splitSec = document.getElementById('projects');
 
+let cfTickRaf = 0;
+function scheduleCoverflowTick() {
+  if (!cfTickRaf && Math.abs(cfTarget - cfFloat) > 0.001) {
+    cfTickRaf = requestAnimationFrame(tickSmooth);
+  }
+}
+
 function updateScrollChoreography() {
   const vh = window.innerHeight || 900;
   const h = document.documentElement;
+  const scrollTop = h.scrollTop;
+  const maxScroll = Math.max(1, h.scrollHeight - h.clientHeight);
 
-  if (bar) {
-    const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
-    bar.style.width = `${pct}%`;
-  }
-
-  // Light vs Dark Navbar detection
+  // Batch DOM reads first to avoid layout thrashing
+  let onLight = false;
   if (navbar) {
     const probeY = 72;
-    let onLight = false;
     for (const id of lightSections) {
       const sec = document.getElementById(id);
       if (!sec) continue;
@@ -420,39 +738,42 @@ function updateScrollChoreography() {
         break;
       }
     }
+  }
+
+  const desktopActive = isDesktop() && !prefersReducedMotion;
+  const impactRect = desktopActive && impactSec ? impactSec.getBoundingClientRect() : null;
+  const aboutRect = desktopActive && aboutSec ? aboutSec.getBoundingClientRect() : null;
+  const workRect = desktopActive && workSec ? workSec.getBoundingClientRect() : null;
+  const splitRect = desktopActive && splitSec ? splitSec.getBoundingClientRect() : null;
+
+  // Batch DOM writes
+  if (bar) {
+    bar.style.width = `${(scrollTop / maxScroll) * 100}%`;
+  }
+  if (navbar) {
     navbar.classList.toggle('light-nav', onLight);
   }
+  if (!desktopActive) return;
 
-  if (!isDesktop() || prefersReducedMotion) {
-    return;
-  }
-
-  // 02 · Blue Arch shrink & corner stats reveal (00:03 -> 00:04)
-  if (impactSec && blueArch && statsLeft && statsRight) {
-    const r = impactSec.getBoundingClientRect();
-    const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+  if (impactRect && impactRect.bottom > -vh && impactRect.top < vh * 1.5 && blueArch && statsLeft && statsRight) {
+    const p = clamp(-impactRect.top / Math.max(1, impactRect.height - vh), 0, 1);
     const shrinkP = clamp(p / 0.6, 0, 1);
     const ease = 1 - Math.pow(1 - shrinkP, 3);
-    const archScale = lerp(1.18, 1.0, ease);
-    blueArch.style.transform = `scale(${archScale})`;
+    blueArch.style.transform = `scale(${lerp(1.18, 1.0, ease)})`;
 
     if (impactBlueWash) {
-      const washOp = clamp(1 - shrinkP * 1.45, 0, 1);
-      impactBlueWash.style.opacity = String(washOp);
+      impactBlueWash.style.opacity = String(clamp(1 - shrinkP * 1.45, 0, 1));
     }
 
     const statP = clamp((p - 0.22) / 0.42, 0, 1);
     statsLeft.style.opacity = String(statP);
-    statsLeft.style.transform = `translateX(${lerp(40, 0, statP)}px)`;
+    statsLeft.style.transform = `translate3d(${lerp(40, 0, statP)}px, 0, 0)`;
     statsRight.style.opacity = String(statP);
-    statsRight.style.transform = `translateX(${lerp(-40, 0, statP)}px)`;
+    statsRight.style.transform = `translate3d(${lerp(-40, 0, statP)}px, 0, 0)`;
   }
 
-  // 03 · Cream Arch Portal expand & shrink (00:05 -> 00:07)
-  if (aboutSec && aboutPortal) {
-    const r = aboutSec.getBoundingClientRect();
-    const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
-
+  if (aboutRect && aboutRect.bottom > -vh && aboutRect.top < vh * 1.5 && aboutPortal) {
+    const p = clamp(-aboutRect.top / Math.max(1, aboutRect.height - vh), 0, 1);
     let topInset = 0;
     let sideInset = 0;
     let radius = '0px';
@@ -477,61 +798,83 @@ function updateScrollChoreography() {
     aboutPortal.style.clipPath = `inset(${topInset}% ${sideInset}% ${topInset}% ${sideInset}% round ${radius})`;
   }
 
-  // 04 · Selected Work 3D Coverflow continuous scroll scrub (00:08 -> 00:11)
-  if (workSec) {
-    const r = workSec.getBoundingClientRect();
-    const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+  if (workRect && workRect.bottom > -vh && workRect.top < vh * 1.5) {
+    const p = clamp(-workRect.top / Math.max(1, workRect.height - vh), 0, 1);
     if (coverflowIntro) {
       coverflowIntro.style.opacity = p < 0.1 ? String(clamp(1 - p / 0.1, 0, 1)) : '0';
     }
     const flowP = clamp((p - 0.1) / 0.85, 0, 1);
     cfTarget = flowP * (PROJECTS.length - 1);
     cfManualMode = false;
+    scheduleCoverflowTick();
   }
 
-  // 05 · Split-screen Core Projects scroll stepping (00:12 -> 00:13)
-  if (splitSec) {
-    const r = splitSec.getBoundingClientRect();
-    if (r.top <= 0 && r.bottom >= vh * 0.4) {
-      const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 0.999);
-      const targetIdx = Math.min(PROJECTS.length - 1, Math.floor(p * PROJECTS.length));
-      if (targetIdx !== activeSplitIdx) {
-        setSplitProject(targetIdx, true);
-      }
+  if (splitRect && splitRect.top <= 0 && splitRect.bottom >= vh * 0.4) {
+    const p = clamp(-splitRect.top / Math.max(1, splitRect.height - vh), 0, 0.999);
+    const targetIdx = Math.min(PROJECTS.length - 1, Math.floor(p * PROJECTS.length));
+    if (targetIdx !== activeSplitIdx) {
+      setSplitProject(targetIdx, true);
     }
   }
 }
 
 function tickSmooth() {
-  if (!cfManualMode) {
-    cfFloat += (cfTarget - cfFloat) * 0.14;
-  } else {
-    cfFloat += (cfTarget - cfFloat) * 0.14;
-  }
+  cfTickRaf = 0;
+  cfFloat += (cfTarget - cfFloat) * 0.18;
   if (Math.abs(cfTarget - cfFloat) > 0.001) {
     renderCoverflowContinuous(cfFloat);
+    cfTickRaf = requestAnimationFrame(tickSmooth);
+  } else {
+    cfFloat = cfTarget;
+    renderCoverflowContinuous(cfFloat);
   }
-  requestAnimationFrame(tickSmooth);
 }
 
-window.addEventListener('scroll', updateScrollChoreography, { passive: true });
+let scrollRafPending = false;
+window.addEventListener('scroll', () => {
+  if (!scrollRafPending) {
+    scrollRafPending = true;
+    requestAnimationFrame(() => {
+      scrollRafPending = false;
+      updateScrollChoreography();
+    });
+  }
+}, { passive: true });
 window.addEventListener('resize', () => {
   updateScrollChoreography();
   renderCoverflowContinuous(cfFloat);
-});
+}, { passive: true });
 updateScrollChoreography();
-requestAnimationFrame(tickSmooth);
+
+// Pre-decode project images quietly after initial paint for zero-lag switching
+window.addEventListener('load', () => {
+  const preloadIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 250));
+  preloadIdle(() => {
+    PROJECTS.forEach((p) => {
+      const pre = new Image();
+      pre.src = p.img;
+    });
+  });
+});
 
 // ===== 06 · INTERACTIVE PHYSICS BUBBLES WITH RISING WAVE =====
 const physicsBox = document.getElementById('physicsBox');
 const physicsWave = document.getElementById('physicsWave');
 let bubbles = [];
 let physicsStarted = false;
+let physicsVisible = false;
+let physicsRaf = 0;
 let draggedBubble = null;
 let dragOffsetX = 0;
 let dragOffsetY = 0;
 let lastPointerX = 0;
 let lastPointerY = 0;
+
+function wakePhysics() {
+  if (!physicsRaf && physicsStarted && physicsVisible) {
+    physicsRaf = requestAnimationFrame(stepPhysics);
+  }
+}
 
 function initBubbles() {
   if (!physicsBox) return;
@@ -573,11 +916,13 @@ function initBubbles() {
       obj.vx = 0;
       obj.vy = 0;
       el.setPointerCapture(e.pointerId);
+      wakePhysics();
     });
 
     physicsBox.appendChild(el);
     return obj;
   });
+  wakePhysics();
 }
 
 if (physicsBox) {
@@ -592,93 +937,106 @@ if (physicsBox) {
     draggedBubble.y = py + dragOffsetY;
     lastPointerX = px;
     lastPointerY = py;
+    wakePhysics();
   });
 
-  const releaseBubble = () => { draggedBubble = null; };
+  const releaseBubble = () => { draggedBubble = null; wakePhysics(); };
   physicsBox.addEventListener('pointerup', releaseBubble);
   physicsBox.addEventListener('pointercancel', releaseBubble);
 }
 
 function stepPhysics() {
-  if (physicsBox && physicsStarted) {
-    const w = physicsBox.clientWidth;
-    const h = physicsBox.clientHeight;
-    const gravity = 0.44;
-    const bounce = 0.54;
+  physicsRaf = 0;
+  if (!physicsBox || !physicsStarted || !physicsVisible) return;
 
-    for (let i = 0; i < bubbles.length; i++) {
-      const b = bubbles[i];
-      if (b === draggedBubble) continue;
+  const w = physicsBox.clientWidth;
+  const h = physicsBox.clientHeight;
+  const gravity = 0.44;
+  const bounce = 0.54;
+  let totalMotion = draggedBubble ? 1 : 0;
 
-      b.vy += gravity;
-      b.vx *= 0.992;
-      b.x += b.vx;
-      b.y += b.vy;
+  for (let i = 0; i < bubbles.length; i++) {
+    const b = bubbles[i];
+    if (b === draggedBubble) continue;
 
-      const normX = (b.x / Math.max(1, w)) - 0.5;
-      const floorY = h - 122 + (normX * normX) * 145;
+    b.vy += gravity;
+    b.vx *= 0.992;
+    b.x += b.vx;
+    b.y += b.vy;
 
-      if (b.y + b.r > floorY) {
-        b.y = floorY - b.r;
-        b.vy *= -bounce;
-        if (Math.abs(b.vy) < 0.7) b.vy = 0;
-        b.vx *= 0.92;
-      }
-      if (b.x - b.r < 6) {
-        b.x = 6 + b.r;
-        b.vx *= -0.7;
-      } else if (b.x + b.r > w - 6) {
-        b.x = w - 6 - b.r;
-        b.vx *= -0.7;
-      }
+    const normX = (b.x / Math.max(1, w)) - 0.5;
+    const floorY = h - 122 + (normX * normX) * 145;
+
+    if (b.y + b.r > floorY) {
+      b.y = floorY - b.r;
+      b.vy *= -bounce;
+      if (Math.abs(b.vy) < 0.7) b.vy = 0;
+      b.vx *= 0.92;
     }
-
-    for (let i = 0; i < bubbles.length; i++) {
-      for (let j = i + 1; j < bubbles.length; j++) {
-        const a = bubbles[i];
-        const b = bubbles[j];
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const dist = Math.hypot(dx, dy) || 0.01;
-        const minDist = a.r + b.r + 3;
-        if (dist < minDist) {
-          const overlap = (minDist - dist) * 0.5;
-          const nx = dx / dist;
-          const ny = dy / dist;
-          if (a !== draggedBubble) { a.x -= nx * overlap; a.y -= ny * overlap; }
-          if (b !== draggedBubble) { b.x += nx * overlap; b.y += ny * overlap; }
-          const dvx = b.vx - a.vx;
-          const dvy = b.vy - a.vy;
-          const rel = dvx * nx + dvy * ny;
-          if (rel < 0) {
-            const imp = rel * 0.72;
-            if (a !== draggedBubble) { a.vx += imp * nx; a.vy += imp * ny; }
-            if (b !== draggedBubble) { b.vx -= imp * nx; b.vy -= imp * ny; }
-          }
-        }
-      }
+    if (b.x - b.r < 6) {
+      b.x = 6 + b.r;
+      b.vx *= -0.7;
+    } else if (b.x + b.r > w - 6) {
+      b.x = w - 6 - b.r;
+      b.vx *= -0.7;
     }
-
-    bubbles.forEach((b) => {
-      b.el.style.transform = `translate3d(${b.x - b.r}px, ${b.y - b.r}px, 0)`;
-    });
+    totalMotion += Math.abs(b.vx) + Math.abs(b.vy);
   }
-  requestAnimationFrame(stepPhysics);
+
+  for (let i = 0; i < bubbles.length; i++) {
+    for (let j = i + 1; j < bubbles.length; j++) {
+      const a = bubbles[i];
+      const b = bubbles[j];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy) || 0.01;
+      const minDist = a.r + b.r + 3;
+      if (dist < minDist) {
+        const overlap = (minDist - dist) * 0.5;
+        const nx = dx / dist;
+        const ny = dy / dist;
+        if (a !== draggedBubble) { a.x -= nx * overlap; a.y -= ny * overlap; }
+        if (b !== draggedBubble) { b.x += nx * overlap; b.y += ny * overlap; }
+        const dvx = b.vx - a.vx;
+        const dvy = b.vy - a.vy;
+        const rel = dvx * nx + dvy * ny;
+        if (rel < 0) {
+          const imp = rel * 0.72;
+          if (a !== draggedBubble) { a.vx += imp * nx; a.vy += imp * ny; }
+          if (b !== draggedBubble) { b.vx -= imp * nx; b.vy -= imp * ny; }
+        }
+        if (overlap > 0.25) totalMotion += overlap;
+      }
+    }
+  }
+
+  bubbles.forEach((b) => {
+    b.el.style.transform = `translate3d(${b.x - b.r}px, ${b.y - b.r}px, 0)`;
+  });
+
+  if (totalMotion > 0.35) {
+    physicsRaf = requestAnimationFrame(stepPhysics);
+  }
 }
 
 if (physicsBox) {
   const skillsObs = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting && !physicsStarted) {
-      physicsStarted = true;
-      initBubbles();
+    physicsVisible = entries[0].isIntersecting;
+    if (physicsVisible) {
+      if (!physicsStarted) {
+        physicsStarted = true;
+        initBubbles();
+      } else {
+        wakePhysics();
+      }
     }
-  }, { threshold: 0.2 });
+  }, { threshold: 0.1 });
   skillsObs.observe(physicsBox);
-  requestAnimationFrame(stepPhysics);
 }
 
 document.getElementById('resetBubbles')?.addEventListener('click', () => {
   physicsStarted = true;
+  physicsVisible = true;
   initBubbles();
 });
 

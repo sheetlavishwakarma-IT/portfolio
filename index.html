@@ -5,12 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sheetla Vishwakarma — Python &amp; Web Developer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e131a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23f7f8fb'%3ES%3C/text%3E%3Ccircle cx='49' cy='46' r='4.5' fill='%237cb3ea'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="images/hero.webp" type="image/webp" fetchpriority="high">
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261209d">
+  <link rel="stylesheet" href="style.css?v=20261230a">
 </head>
 
 <body>
@@ -36,26 +38,29 @@
   <section id="home" class="hero">
     <div class="hero-marquee" aria-hidden="true">
       <div class="hero-marquee-track">
-        <div class="hero-strip-card"><img src="images/project-ai-chatbot.png" alt=""><span>AI College Chatbot</span></div>
-        <div class="hero-strip-card"><img src="images/project-desi-tekken.png" alt=""><span>Desi Tekken</span></div>
-        <div class="hero-strip-card"><img src="images/project-stock-tracker.png" alt=""><span>Stock Tracker</span></div>
-        <div class="hero-strip-card"><img src="images/project-basic-chatbot.png" alt=""><span>Rule-Based Bot</span></div>
-        <div class="hero-strip-card"><img src="images/codealpha-internship.png" alt=""><span>CodeAlpha Intern</span></div>
-        <div class="hero-strip-card"><img src="images/project-portfolio.png" alt=""><span>Portfolio</span></div>
+        <div class="hero-strip-card"><img src="images/project-ai-chatbot.webp" alt="" width="280" height="175" decoding="async"><span>AI College Chatbot</span></div>
+        <div class="hero-strip-card"><img src="images/project-desi-tekken.webp" alt="" width="280" height="175" decoding="async"><span>Desi Tekken</span></div>
+        <div class="hero-strip-card"><img src="images/project-stock-tracker.webp" alt="" width="280" height="175" decoding="async"><span>Stock Tracker</span></div>
+        <div class="hero-strip-card"><img src="images/project-basic-chatbot.webp" alt="" width="280" height="175" decoding="async"><span>Rule-Based Bot</span></div>
+        <div class="hero-strip-card"><img src="images/codealpha-internship.webp" alt="" width="280" height="175" decoding="async"><span>CodeAlpha Intern</span></div>
+        <div class="hero-strip-card"><img src="images/project-portfolio.webp" alt="" width="280" height="175" decoding="async"><span>Portfolio</span></div>
         <!-- seamless loop -->
-        <div class="hero-strip-card"><img src="images/project-ai-chatbot.png" alt=""><span>AI College Chatbot</span></div>
-        <div class="hero-strip-card"><img src="images/project-desi-tekken.png" alt=""><span>Desi Tekken</span></div>
-        <div class="hero-strip-card"><img src="images/project-stock-tracker.png" alt=""><span>Stock Tracker</span></div>
-        <div class="hero-strip-card"><img src="images/project-basic-chatbot.png" alt=""><span>Rule-Based Bot</span></div>
-        <div class="hero-strip-card"><img src="images/codealpha-internship.png" alt=""><span>CodeAlpha Intern</span></div>
-        <div class="hero-strip-card"><img src="images/project-portfolio.png" alt=""><span>Portfolio</span></div>
+        <div class="hero-strip-card"><img src="images/project-ai-chatbot.webp" alt="" width="280" height="175" decoding="async"><span>AI College Chatbot</span></div>
+        <div class="hero-strip-card"><img src="images/project-desi-tekken.webp" alt="" width="280" height="175" decoding="async"><span>Desi Tekken</span></div>
+        <div class="hero-strip-card"><img src="images/project-stock-tracker.webp" alt="" width="280" height="175" decoding="async"><span>Stock Tracker</span></div>
+        <div class="hero-strip-card"><img src="images/project-basic-chatbot.webp" alt="" width="280" height="175" decoding="async"><span>Rule-Based Bot</span></div>
+        <div class="hero-strip-card"><img src="images/codealpha-internship.webp" alt="" width="280" height="175" decoding="async"><span>CodeAlpha Intern</span></div>
+        <div class="hero-strip-card"><img src="images/project-portfolio.webp" alt="" width="280" height="175" decoding="async"><span>Portfolio</span></div>
       </div>
     </div>
 
     <div class="hero-glow"></div>
 
     <div class="hero-portrait-wrap">
-      <img src="images/hero.png" alt="Sheetla Vishwakarma" class="hero-portrait" id="heroPortrait">
+      <div class="hero-portrait-stage" id="heroStage">
+        <img src="images/hero.webp" alt="Sheetla Vishwakarma" class="hero-portrait" id="heroPortrait" width="903" height="1370" fetchpriority="high" decoding="async">
+        <canvas id="heroCanvas" class="hero-portrait hero-canvas" width="903" height="1370" aria-hidden="true"></canvas>
+      </div>
     </div>
 
     <div class="hero-bottom">
@@ -116,7 +121,7 @@
           <div class="about-arch-col">
             <div class="about-arch-frame">
               <div class="about-arch-sky"></div>
-              <img src="images/hero.png" alt="Sheetla Vishwakarma portrait" class="about-arch-img">
+              <img src="images/hero.webp" alt="Sheetla Vishwakarma portrait" class="about-arch-img" width="903" height="1370" loading="lazy" decoding="async">
             </div>
           </div>
 
@@ -227,7 +232,7 @@
 
       <div class="split-right">
         <div class="split-preview-frame" id="spFrame">
-          <img id="spImg" src="images/project-ai-chatbot.png" alt="Selected project preview">
+          <img id="spImg" src="images/project-ai-chatbot.webp" alt="Selected project preview" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -285,7 +290,7 @@
             Completed a 2-month Python Programming Internship at CodeAlpha (Credential ID: CA/DF1/242408), building a Rule-Based Chatbot and a Stock Portfolio Tracker with TXT/CSV export.
           </p>
           <div class="jc-cert" id="jcCertWrap">
-            <img src="images/codealpha-internship.png" alt="CodeAlpha Certificate of Completion" class="jc-cert-img">
+            <img src="images/codealpha-internship.webp" alt="CodeAlpha Certificate of Completion" class="jc-cert-img" loading="lazy" decoding="async">
             <div class="jc-cert-actions">
               <a class="jc-btn primary" href="https://www.linkedin.com/in/sheetla-vishwakarma-94a1623a1/overlay/Certifications/275734467/treasury/?profileId=ACoAAGJx1MoB3qrWXmL6KPDAEMJOFQQ6y4D_0lQ" target="_blank" rel="noopener">View Certificate ↗</a>
               <a class="jc-btn" href="https://www.linkedin.com/in/sheetla-vishwakarma-94a1623a1/" target="_blank" rel="noopener">LinkedIn Profile ↗</a>
@@ -409,9 +414,9 @@ Best regards,</textarea>
   </footer>
 
   <!-- BACKGROUND MUSIC (AUTOPLAY LOOP) -->
-  <audio id="bgm" src="audio/baila-lento.mp3?v=20261209d" autoplay loop preload="auto"></audio>
+  <audio id="bgm" src="audio/baila-lento.mp3?v=20261230a" autoplay loop preload="metadata"></audio>
 
-  <script src="script.js?v=20261209d"></script>
+  <script src="script.js?v=20261230a"></script>
 </body>
 
 </html>
