@@ -2,6 +2,20 @@
 const PROJECTS = [
   {
     num: '01',
+    cat: 'SIH 2026 · AI & CYBERSECURITY',
+    title: 'Cyber Diode (SIH26145)',
+    tagline: 'SIH26145 — AI-Based Detection of Cyber Threats in Unidirectional IP Traffic.',
+    problem:
+      'In data-diode networks traffic moves strictly one way—active probing and payload decryption are impossible. Built a passive Python + Scapy/Npcap pipeline reconstructing 5-tuple flows across 7 detection layers (DDoS, Port Scan, Exfiltration, DGA/DNS, C2 Beaconing, TLS Fingerprint & scikit-learn Isolation Forest), persisting alerts in MySQL and streaming via FastAPI & WebSocket to React (7/7 validations passed; 590 flows/s DDoS demo; 1.18 ms mean AI inference).',
+    desc: 'Passive AI threat detection in unidirectional IP traffic using Scapy, 5-tuple flow reconstruction, Isolation Forest (1.18 ms inference), FastAPI, WebSocket, MySQL & React.',
+    img: 'images/project-cyber-diode.webp',
+    pills: ['Python', 'Scapy / Npcap', 'Isolation Forest', 'FastAPI', 'MySQL', 'React'],
+    github: '',
+    live: '#journey',
+    liveLabel: "SIH '26 Architecture ↓",
+  },
+  {
+    num: '02',
     cat: 'NLP & FULL-STACK',
     title: 'AI College Chatbot',
     tagline: 'Natural-language campus assistant for GITM Lucknow.',
@@ -15,7 +29,7 @@ const PROJECTS = [
     liveLabel: 'Live Demo ↗',
   },
   {
-    num: '02',
+    num: '03',
     cat: '2D ARCADE GAME',
     title: 'Desi Tekken',
     tagline: 'Zero-dependency Tekken-style 2D fighting game in the browser.',
@@ -29,7 +43,7 @@ const PROJECTS = [
     liveLabel: 'Play Live ↗',
   },
   {
-    num: '03',
+    num: '04',
     cat: 'FINANCE & DATA',
     title: 'Stock Portfolio Tracker',
     tagline: 'Automated investment valuation & CSV/TXT summary exporter.',
@@ -43,7 +57,7 @@ const PROJECTS = [
     liveLabel: '',
   },
   {
-    num: '04',
+    num: '05',
     cat: 'PYTHON INTERNSHIP',
     title: 'Rule-Based Chatbot',
     tagline: 'Modular Python conversational assistant with pattern matching.',
@@ -57,7 +71,7 @@ const PROJECTS = [
     liveLabel: '',
   },
   {
-    num: '05',
+    num: '06',
     cat: 'WEB DESIGN',
     title: 'Developer Portfolio',
     tagline: 'Editorial, interactive personal showcase built from scratch.',
@@ -74,27 +88,36 @@ const PROJECTS = [
 
 const SKILLS = [
   { label: 'Python', size: 108, tone: 'dark' },
-  { label: 'Flask', size: 88, tone: 'dark' },
-  { label: 'SQLite', size: 88, tone: 'dark' },
-  { label: 'scikit-learn', size: 100, tone: 'dark' },
-  { label: 'SQL', size: 80, tone: 'dark' },
-  { label: 'OOP', size: 78, tone: 'dark' },
-  { label: 'JavaScript', size: 104, tone: 'blue' },
-  { label: 'HTML5', size: 88, tone: 'blue' },
-  { label: 'CSS3', size: 86, tone: 'blue' },
-  { label: 'Canvas API', size: 96, tone: 'blue' },
-  { label: 'DOM API', size: 86, tone: 'blue' },
-  { label: 'Responsive UI', size: 102, tone: 'blue' },
-  { label: 'Git', size: 78, tone: 'sand' },
-  { label: 'GitHub', size: 86, tone: 'sand' },
-  { label: 'VS Code', size: 86, tone: 'sand' },
-  { label: 'CSV / TXT', size: 88, tone: 'sand' },
-  { label: 'NLP / TF-IDF', size: 98, tone: 'sand' },
-  { label: 'CLI Tools', size: 86, tone: 'sand' },
-  { label: 'Problem Solving', size: 102, tone: 'sand' },
+  { label: 'FastAPI', size: 90, tone: 'dark' },
+  { label: 'Flask', size: 84, tone: 'dark' },
+  { label: 'MySQL', size: 88, tone: 'dark' },
+  { label: 'SQLite', size: 82, tone: 'dark' },
+  { label: 'scikit-learn', size: 98, tone: 'dark' },
+  { label: 'Scapy', size: 82, tone: 'dark' },
+  { label: 'SQL', size: 78, tone: 'dark' },
+  { label: 'React', size: 92, tone: 'blue' },
+  { label: 'JavaScript', size: 102, tone: 'blue' },
+  { label: 'HTML5', size: 86, tone: 'blue' },
+  { label: 'CSS3', size: 84, tone: 'blue' },
+  { label: 'WebSocket', size: 94, tone: 'blue' },
+  { label: 'Canvas API', size: 90, tone: 'blue' },
+  { label: 'Responsive UI', size: 98, tone: 'blue' },
+  { label: 'Isolation Forest', size: 102, tone: 'sand' },
+  { label: 'Git & GitHub', size: 92, tone: 'sand' },
+  { label: 'NLP / TF-IDF', size: 92, tone: 'sand' },
+  { label: 'OOP', size: 78, tone: 'sand' },
+  { label: 'Problem Solving', size: 98, tone: 'sand' },
 ];
 
 const MILESTONES = [
+  {
+    label: "SIH '26",
+    year: '2026',
+    meta: 'SMART INDIA HACKATHON 2026 · TEAM CYBER DIODE · SIH26145',
+    title: 'Cyber Diode — Unidirectional AI Threat Detector',
+    desc: 'Built a passive threat-detection prototype for one-way data-diode networks using Python (Scapy/Npcap), 5-tuple flow reconstruction, 7 detection layers with scikit-learn Isolation Forest (1.18 ms mean inference), FastAPI, WebSocket, MySQL & React—passing 7/7 validations and handling 590 flows/sec in live DDoS testing.',
+    showCert: false,
+  },
   {
     label: "Aug–Sep '26",
     year: '2026',
@@ -555,7 +578,12 @@ if (cfTrack) {
     card.addEventListener('click', () => {
       const nearest = Math.round(cfFloat);
       if (nearest === i) {
-        window.open(p.live || p.github, '_blank', 'noopener');
+        const dest = p.live || p.github;
+        if (dest && dest.startsWith('#')) {
+          document.querySelector(dest)?.scrollIntoView({ behavior: 'smooth' });
+        } else if (dest) {
+          window.open(dest, '_blank', 'noopener');
+        }
       } else {
         jumpToWorkProject(i);
       }
@@ -589,12 +617,26 @@ function renderCoverflowContinuous(pos) {
   if (wfCat) wfCat.textContent = p.cat;
   if (wfTitle) wfTitle.textContent = p.title;
   if (wfDesc) wfDesc.textContent = p.desc;
-  if (wfGithub) wfGithub.href = p.github;
+  if (wfGithub) {
+    if (p.github) {
+      wfGithub.style.display = 'inline-flex';
+      wfGithub.href = p.github;
+    } else {
+      wfGithub.style.display = 'none';
+    }
+  }
   if (wfLive) {
     if (p.live) {
       wfLive.style.display = 'inline-flex';
       wfLive.href = p.live;
       wfLive.textContent = p.liveLabel;
+      if (p.live.startsWith('#')) {
+        wfLive.removeAttribute('target');
+        wfLive.removeAttribute('rel');
+      } else {
+        wfLive.target = '_blank';
+        wfLive.rel = 'noopener';
+      }
     } else {
       wfLive.style.display = 'none';
     }
@@ -651,12 +693,26 @@ function setSplitProject(idx, animate = true) {
     if (spTagline) spTagline.textContent = p.tagline;
     if (spProblem) spProblem.textContent = p.problem;
     if (spPills) spPills.innerHTML = p.pills.map((t) => `<span>${t}</span>`).join('');
-    if (spGithub) spGithub.href = p.github;
+    if (spGithub) {
+      if (p.github) {
+        spGithub.style.display = 'inline-block';
+        spGithub.href = p.github;
+      } else {
+        spGithub.style.display = 'none';
+      }
+    }
     if (spLive) {
       if (p.live) {
         spLive.style.display = 'inline-block';
         spLive.href = p.live;
         spLive.textContent = p.liveLabel;
+        if (p.live.startsWith('#')) {
+          spLive.removeAttribute('target');
+          spLive.removeAttribute('rel');
+        } else {
+          spLive.target = '_blank';
+          spLive.rel = 'noopener';
+        }
       } else {
         spLive.style.display = 'none';
       }
@@ -1050,7 +1106,7 @@ const jcMeta = document.getElementById('jcMeta');
 const jcTitle = document.getElementById('jcTitle');
 const jcDesc = document.getElementById('jcDesc');
 const jcCertWrap = document.getElementById('jcCertWrap');
-const dialAngles = [-45, 45, 135, 225];
+const dialAngles = [-68, -4, 60, 140, 218];
 let activeMilestone = 0;
 
 if (orbitalDial) {
@@ -1123,10 +1179,10 @@ const proofTabs = document.querySelectorAll('#proofTabs button');
 const proofItems = document.querySelectorAll('#proofList li');
 
 const PROOF_META = {
-  all: { count: 6, label: 'verified projects & credentials', pct: 100 },
-  cert: { count: 1, label: 'verified CodeAlpha internship credential', pct: 25 },
-  web: { count: 3, label: 'live deployed web applications', pct: 58 },
-  python: { count: 2, label: 'CodeAlpha Python internship tools', pct: 42 },
+  all: { count: 7, label: 'verified projects & credentials', pct: 100 },
+  cert: { count: 1, label: 'verified CodeAlpha internship credential', pct: 22 },
+  web: { count: 3, label: 'live deployed web applications', pct: 50 },
+  python: { count: 3, label: 'Python, AI & hackathon tools', pct: 50 },
 };
 
 function animateCount(target) {
@@ -1164,7 +1220,7 @@ if (proofStage && proofCount) {
     if (entries[0].isIntersecting && !proofCounted) {
       proofCounted = true;
       proofCount.textContent = '0';
-      animateCount(6);
+      animateCount(7);
     }
   }, { threshold: 0.25 });
   proofObs.observe(proofStage);
